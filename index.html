@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Playframe Photography — A Portfolio You Can Play · Hyderabad, India</title>
+<meta name="description" content="Playframe Photography, Hyderabad. Nine photo series, nine frames, and one ball that is yours. Pull back, let go, and play your way to the work — or put the camera down and just read.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F7B3F'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23F4EFE1'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23E4FF3A'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Big Shoulders Display";src:url("fonts/big-shoulders-display.woff2") format("woff2");font-weight:500 800;font-style:normal;font-display:swap}
+@font-face{font-family:"DM Mono";src:url("fonts/dm-mono-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"DM Mono";src:url("fonts/dm-mono-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+:root{
+  --ground:#0F7B3F; --ground-stripe:#0C6B37; --ground-deep:#06381F; --ground-water:#0A4F2B;
+  --line:#F4EFE1; --line-quiet:rgba(244,239,225,.66); --card:#F2EDDF; --card-line:rgba(38,36,31,.18);
+  --field:#FFFFFF; --ink:#26241F; --ink-quiet:#66625A; --signal:#E4FF3A; --signal-ink:#1B2400;
+  --dark:#010A05;
+  --font-display:"Big Shoulders Display","Arial Narrow",sans-serif;
+  --font-text:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --font-mono:"DM Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --text-display:clamp(64px,17vw,176px); --text-headline:clamp(40px,5.6vw,96px);
+  --text-title:clamp(34px,6vw,56px); --text-lead:clamp(18px,2.2vw,22px);
+  --text-body:16px; --text-label:12px; --text-fine:11px; --text-note:10px;
+  --tracking-caps:.14em; --gutter:clamp(16px,4vw,32px); --gap:12px; --radius:14px;
+  --control:48px; --ease:cubic-bezier(.2,.8,.2,1); --fast:.18s; --slow:.42s;
+}
+*,*:before,*:after{box-sizing:border-box}
+html{scroll-behavior:auto}
+html,body{margin:0;padding:0}
+body{background:var(--ground-deep);color:var(--line);font:400 var(--text-body)/1.5 var(--font-text);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+::selection{background:var(--signal);color:var(--signal-ink)}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.mono{font-family:var(--font-mono)}
+.kicker{font:500 var(--text-label)/1.4 var(--font-mono);letter-spacing:var(--tracking-caps);text-transform:uppercase;color:var(--line-quiet)}
+.kicker b{color:var(--signal);font-weight:500}
+.display{font-family:var(--font-display);font-weight:700;line-height:.92;letter-spacing:.01em;text-transform:uppercase}
+.headline{font-family:var(--font-display);font-weight:700;line-height:.95;letter-spacing:.01em;text-transform:uppercase;font-size:var(--text-headline)}
+.title{font-family:var(--font-display);font-weight:700;line-height:.98;text-transform:uppercase;font-size:var(--text-title)}
+.lead{font-size:var(--text-lead);line-height:1.45;max-width:34em}
+.wrap{padding-left:var(--gutter);padding-right:var(--gutter)}
+section{position:relative}
+.rule{border:0;border-top:1px solid rgba(244,239,225,.28);margin:0}
+.rule--ink{border-top-color:var(--card-line)}
+
+/* ---------- loader / arrival scorecard ---------- */
+#loader{position:fixed;inset:0;z-index:200;background:var(--ground-deep);display:flex;align-items:center;justify-content:center;padding:var(--gutter);transition:opacity var(--slow) var(--ease),visibility var(--slow)}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.loader__card{background:var(--card);color:var(--ink);border-radius:var(--radius);width:min(680px,100%);padding:clamp(24px,4vh,40px) clamp(20px,4vw,36px);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.loader__card .kicker{color:var(--ink-quiet)}
+.loader__name{font-family:var(--font-display);font-weight:800;text-transform:uppercase;line-height:.88;font-size:clamp(54px,11vw,110px);margin:.12em 0 .05em;letter-spacing:.01em}
+.loader__role{font-size:var(--text-lead)}
+.loader__grid{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--card-line)}
+.loader__grid li{display:grid;grid-template-columns:2.2em 1fr auto auto;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--card-line);font-family:var(--font-mono);font-size:13px}
+.loader__grid li span:first-child{color:var(--ink-quiet)}
+.loader__grid li b{font-weight:500}
+.loader__grid li i{font-style:normal;color:var(--ink-quiet)}
+.loader__foot{display:flex;justify-content:space-between;gap:12px;margin-top:18px;font-family:var(--font-mono);font-size:var(--text-fine);color:var(--ink-quiet)}
+.loader__bar{height:3px;background:rgba(38,36,31,.15);border-radius:2px;margin-top:10px;overflow:hidden}
+.loader__bar i{display:block;height:100%;width:0%;background:var(--ink);transition:width .2s linear}
+
+/* ---------- top bar ---------- */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px var(--gutter);pointer-events:none}
+.topbar>*{pointer-events:auto}
+.brand{font-family:var(--font-display);font-weight:800;text-transform:uppercase;font-size:22px;letter-spacing:.04em;text-decoration:none;line-height:1}
+.brand sup{font-family:var(--font-mono);font-size:9px;font-weight:400;letter-spacing:.14em;vertical-align:super}
+.topbar__where{font-family:var(--font-mono);font-size:var(--text-fine);color:var(--line-quiet);display:flex;gap:8px;align-items:center}
+.topbar__where b{color:var(--line);font-weight:500}
+.topbar__acts{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--control);padding:0 18px;border-radius:999px;border:1px solid rgba(244,239,225,.4);color:var(--line);font-family:var(--font-mono);font-size:var(--text-label);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:background var(--fast) var(--ease),color var(--fast) var(--ease),transform var(--fast) var(--ease);background:rgba(6,56,31,.55);backdrop-filter:blur(6px)}
+.btn:hover{background:var(--line);color:var(--ink)}
+.btn:active{transform:scale(.97)}
+.btn--primary{background:var(--signal);border-color:var(--signal);color:var(--signal-ink)}
+.btn--primary:hover{background:var(--line);color:var(--ink)}
+.btn--ink{border-color:var(--card-line);color:var(--ink);background:transparent}
+.btn--ink:hover{background:var(--ink);color:var(--card)}
+.btn--big{min-height:56px;padding:0 26px;font-size:13px}
+@media(max-width:640px){.topbar__where{display:none}}
+
+/* ---------- stage / playable hole ---------- */
+.stage{position:relative;min-height:100svh;background:var(--ground);overflow:hidden;display:flex;flex-direction:column}
+.stage__canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+.stage__shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 46%,transparent 52%,rgba(4,38,20,.34))}
+.stage__hud{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:calc(14px + 56px) var(--gutter) 0;pointer-events:none}
+.stage__hud>*{pointer-events:auto}
+.hud__title{font-family:var(--font-display);font-weight:700;text-transform:uppercase;line-height:.92;font-size:clamp(34px,5vw,64px);text-shadow:0 2px 18px rgba(0,0,0,.25)}
+.hud__sub{font-family:var(--font-mono);font-size:var(--text-label);color:var(--line);margin-top:8px;letter-spacing:.06em}
+.hud__sub b{color:var(--signal);font-weight:500}
+.hud__cells{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.cell{background:rgba(6,56,31,.82);border:1px solid rgba(244,239,225,.28);border-radius:12px;padding:10px 14px;min-width:86px;backdrop-filter:blur(4px)}
+.cell span{display:block;font-family:var(--font-mono);font-size:var(--text-note);letter-spacing:.14em;text-transform:uppercase;color:var(--line-quiet)}
+.cell b{display:block;font-family:var(--font-mono);font-size:19px;font-weight:500;margin-top:3px}
+.cell b em{font-style:normal;color:var(--signal)}
+.stage__foot{position:relative;z-index:5;margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:0 var(--gutter) 22px;pointer-events:none}
+.stage__foot>*{pointer-events:none}
+.stage__foot .btn,.stage__foot .assistant{pointer-events:auto}
+.scalebar{font-family:var(--font-mono);font-size:var(--text-note);color:var(--line-quiet);letter-spacing:.08em}
+.scalebar__bar{position:relative;height:4px;background:rgba(244,239,225,.35);border-radius:2px;margin:6px 0 4px;width:min(220px,38vw)}
+.scalebar__bar i{position:absolute;left:0;top:0;bottom:0;width:50%;background:var(--line);border-radius:2px}
+.scalebar__bar s{position:absolute;top:-3px;width:1px;height:10px;background:var(--line)}
+.scalebar__nums{display:flex;justify-content:space-between;width:min(220px,38vw)}
+.assistant{max-width:340px;width:100%;background:var(--card);color:var(--ink);border-radius:var(--radius);padding:14px 16px 12px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.assistant__label{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:var(--text-note);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-quiet);border-bottom:1px solid var(--card-line);padding-bottom:7px}
+.assistant__label b{color:var(--ink);font-weight:500}
+.assistant__tip{font-size:15px;line-height:1.4;margin:9px 0 10px}
+.assistant__row{display:flex;gap:8px;flex-wrap:wrap}
+.assistant__row .btn{min-height:38px;padding:0 14px;font-size:11px}
+.stage__hint{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);z-index:5;font-family:var(--font-mono);font-size:var(--text-label);letter-spacing:.1em;text-transform:uppercase;background:rgba(6,56,31,.7);border:1px solid rgba(244,239,225,.3);padding:9px 16px;border-radius:999px;pointer-events:none;transition:opacity .4s}
+.stage__hint.gone{opacity:0}
+@media(max-width:640px){
+  .stage__hud{flex-direction:column}
+  .hud__cells{justify-content:flex-start}
+  .cell{min-width:76px;padding:8px 10px}
+  .assistant{max-width:none}
+  .stage__foot{flex-direction:column;align-items:stretch}
+  .stage__hint{display:none}
+}
+
+/* ---------- generic sections ---------- */
+.section{padding:clamp(72px,10vw,140px) 0}
+.section--deep{background:var(--ground-deep)}
+.section--card{background:var(--card);color:var(--ink)}
+.section--card .kicker{color:var(--ink-quiet)}
+.section--card .kicker b{color:var(--ink)}
+.section--card .rule{border-top-color:var(--card-line)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+.sec-head p{margin:0;font-family:var(--font-mono);font-size:var(--text-label);color:var(--line-quiet);letter-spacing:.06em}
+.section--card .sec-head p{color:var(--ink-quiet)}
+[data-reveal]{will-change:transform,opacity}
+.no-motion [data-reveal]{opacity:1!important;transform:none!important}
+
+/* intro */
+.intro__big{font-size:var(--text-display);margin:.1em 0 .2em}
+.intro__big .alt{color:var(--signal)}
+.intro__grid{display:grid;grid-template-columns:1.4fr .8fr;gap:32px;align-items:start;margin-top:clamp(28px,4vw,48px)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.stat{border-top:1px solid rgba(244,239,225,.28);padding-top:12px}
+.stat b{display:block;font-family:var(--font-display);font-weight:700;font-size:clamp(44px,6vw,84px);line-height:.9}
+.stat span{font-family:var(--font-mono);font-size:var(--text-fine);letter-spacing:.14em;text-transform:uppercase;color:var(--line-quiet)}
+@media(max-width:760px){.intro__grid{grid-template-columns:1fr}}
+
+/* front nine */
+.holes{list-style:none;margin:0;padding:0;border-top:1px solid rgba(244,239,225,.28)}
+.section--card .holes{border-top-color:var(--card-line)}
+.hole{border-bottom:1px solid rgba(244,239,225,.28)}
+.section--card .hole{border-bottom-color:var(--card-line)}
+.hole>button,.hole>a{display:grid;grid-template-columns:64px 1.1fr .9fr auto auto 120px;gap:18px;align-items:center;width:100%;text-align:left;padding:20px 0;text-decoration:none}
+.hole__no{font-family:var(--font-mono);font-size:var(--text-label);color:var(--line-quiet)}
+.hole__name{font-family:var(--font-display);font-weight:700;text-transform:uppercase;font-size:clamp(28px,4.4vw,52px);line-height:.95}
+.hole__meta{font-family:var(--font-mono);font-size:var(--text-label);color:var(--line-quiet);letter-spacing:.04em}
+.hole__meta b{display:block;color:var(--line);font-weight:500;font-size:13px;margin-bottom:3px}
+.hole__line{font-size:15px;color:var(--line-quiet);max-width:26em}
+.hole__par{font-family:var(--font-mono);font-size:var(--text-label);text-align:right}
+.hole__par b{display:block;font-size:22px;font-weight:500}
+.hole__thumb{width:120px;height:80px;object-fit:cover;border-radius:10px;background:var(--ground-stripe)}
+.hole>button:hover .hole__name,.hole>a:hover .hole__name{color:var(--signal)}
+.hole>button:hover .hole__thumb{transform:scale(1.04) rotate(-1deg)}
+.hole__thumb{transition:transform var(--slow) var(--ease)}
+@media(max-width:860px){
+  .hole>button,.hole>a{grid-template-columns:44px 1fr auto;grid-template-areas:"no name par" "no meta par" "no line par"}
+  .hole__no{grid-area:no}.hole__name{grid-area:name}.hole__meta{grid-area:meta}.hole__line{grid-area:line}.hole__par{grid-area:par}
+  .hole__thumb{display:none}
+}
+
+/* gallery strip */
+.strip{overflow:hidden;padding:0 0 clamp(72px,10vw,140px)}
+.strip__track{display:flex;gap:var(--gap);width:max-content;padding:0 var(--gutter)}
+.strip figure{margin:0;width:min(420px,78vw);flex:none}
+.strip__ph{overflow:hidden;border-radius:var(--radius);height:min(300px,62vw);background:var(--ground-stripe)}
+.strip img{width:100%;height:112%;object-fit:cover;background:var(--ground-stripe)}
+.strip figcaption{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:var(--text-fine);color:var(--line-quiet);letter-spacing:.08em;margin-top:8px;text-transform:uppercase}
+.strip figcaption b{color:var(--line);font-weight:500}
+.marquee{overflow:hidden;border-top:1px solid rgba(244,239,225,.28);border-bottom:1px solid rgba(244,239,225,.28);padding:14px 0;white-space:nowrap}
+.marquee span{display:inline-block;font-family:var(--font-display);font-weight:700;text-transform:uppercase;font-size:clamp(28px,4vw,52px);line-height:1;padding-right:.6em}
+.marquee span i{font-style:normal;color:var(--signal)}
+
+/* method */
+.habits{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
+.habit{border:1px solid var(--card-line);border-radius:var(--radius);padding:22px 20px;background:rgba(255,255,255,.35)}
+.habit b{display:block;font-family:var(--font-display);font-weight:700;text-transform:uppercase;font-size:clamp(24px,2.4vw,34px);line-height:1;margin:14px 0 8px}
+.habit p{margin:0 0 14px;font-size:15px;color:var(--ink-quiet)}
+.habit__n{font-family:var(--font-mono);font-size:var(--text-label);color:var(--ink-quiet);letter-spacing:.14em}
+.habit a{font-family:var(--font-mono);font-size:var(--text-label);letter-spacing:.06em;color:var(--ink);text-underline-offset:3px}
+@media(max-width:860px){.habits{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.habits{grid-template-columns:1fr}}
+
+/* timeline */
+.journey{list-style:none;margin:0;padding:0}
+.journey li{display:grid;grid-template-columns:180px 1fr;gap:24px;padding:26px 0;border-top:1px solid rgba(244,239,225,.28)}
+.journey li:last-child{border-bottom:1px solid rgba(244,239,225,.28)}
+.journey__when{font-family:var(--font-mono);font-size:var(--text-label);color:var(--line-quiet);letter-spacing:.08em}
+.journey__when b{display:block;color:var(--line);font-weight:500;font-size:15px}
+.journey h3{margin:0 0 6px;font-family:var(--font-display);font-weight:700;text-transform:uppercase;font-size:clamp(24px,3vw,38px);line-height:1}
+.journey p{margin:0;max-width:44em;color:var(--line-quiet)}
+@media(max-width:640px){.journey li{grid-template-columns:1fr;gap:8px}}
+
+/* clubhouse */
+.club{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+.club figure{margin:0}
+.club img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius);background:var(--ground-stripe)}
+.club figcaption{font-family:var(--font-mono);font-size:var(--text-fine);color:var(--line-quiet);letter-spacing:.08em;margin-top:8px;text-transform:uppercase}
+.club__also{margin-top:28px;border-top:1px solid rgba(244,239,225,.28);padding-top:16px}
+.club__also span{display:block;font-family:var(--font-mono);font-size:var(--text-note);letter-spacing:.14em;text-transform:uppercase;color:var(--line-quiet);margin-bottom:8px}
+.club__also b{font-family:var(--font-display);font-weight:700;text-transform:uppercase;font-size:22px;margin-right:14px}
+@media(max-width:760px){.club{grid-template-columns:1fr}}
+
+/* honours */
+.board{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.board__item{border:1px solid var(--card-line);border-radius:var(--radius);padding:26px 24px;background:rgba(255,255,255,.35)}
+.board__item b{display:block;font-family:var(--font-display);font-weight:700;text-transform:uppercase;font-size:clamp(26px,3vw,40px);line-height:1}
+.board__item p{margin:8px 0 0;color:var(--ink-quiet);font-size:15px}
+.board__item span{font-family:var(--font-mono);font-size:var(--text-fine);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-quiet)}
+@media(max-width:640px){.board{grid-template-columns:1fr}}
+
+/* 19th hole / footer */
+.closer{text-align:left}
+.closer__big{font-size:var(--text-display);margin:.08em 0 .2em}
+.closer__big .alt{color:var(--signal)}
+.closer__row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.foot{border-top:1px solid rgba(244,239,225,.28);padding:26px 0 40px;margin-top:clamp(56px,8vw,100px);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:var(--font-mono);font-size:var(--text-fine);color:var(--line-quiet);letter-spacing:.06em}
+.foot a{color:var(--line)}
+.foot__score{display:grid;grid-template-columns:auto auto;gap:4px 22px}
+.foot__score b{color:var(--line);font-weight:500}
+
+/* overlays / dialogs */
+dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none}
+dialog::backdrop{background:rgba(1,10,5,.72);backdrop-filter:blur(3px)}
+.sheet{background:var(--card);color:var(--ink);border-radius:18px 18px 0 0;width:min(680px,100vw);max-height:88svh;overflow:auto;padding:26px var(--gutter) 32px;margin:auto auto 0}
+@media(min-width:700px){.sheet{border-radius:18px;margin:auto}}
+.sheet h2{font-family:var(--font-display);font-weight:700;text-transform:uppercase;font-size:clamp(30px,4vw,44px);line-height:1;margin:6px 0 12px}
+.sheet p{color:var(--ink-quiet);font-size:15px;line-height:1.55}
+.sheet .kicker{color:var(--ink-quiet)}
+.sheet__x{float:right}
+.case-sheet{width:min(860px,100vw)}
+.case-sheet img{width:100%;height:min(420px,60vw);object-fit:cover;border-radius:var(--radius);background:var(--ground-stripe)}
+.case__facts{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin:18px 0}
+.case__facts div{border-top:1px solid var(--card-line);padding-top:8px}
+.case__facts span{display:block;font-family:var(--font-mono);font-size:var(--text-note);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-quiet)}
+.case__facts b{font-family:var(--font-mono);font-size:14px;font-weight:500}
+.case__secs h3{font-family:var(--font-display);font-weight:700;text-transform:uppercase;font-size:24px;margin:20px 0 6px}
+.case__secs p{margin:0}
+@media(max-width:560px){.case__facts{grid-template-columns:1fr 1fr}}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:15px;align-items:center}
+.keys kbd{font-family:var(--font-mono);font-size:12px;background:var(--ink);color:var(--card);border-radius:6px;padding:5px 9px;white-space:nowrap}
+.keys p{margin:0;color:var(--ink-quiet)}
+.leaders{width:100%;border-collapse:collapse;font-family:var(--font-mono);font-size:13px;margin-top:10px}
+.leaders td,.leaders th{padding:9px 4px;border-bottom:1px solid var(--card-line);text-align:left}
+.leaders th{font-size:var(--text-note);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-quiet)}
+.leaders tr.you td{font-weight:500}
+.leaders tr.you td:first-child{color:var(--ink)}
+.menu{position:fixed;inset:0;z-index:150;background:var(--ground-deep);padding:calc(20px + 56px) var(--gutter) 32px;display:none;overflow:auto}
+.menu.open{display:block}
+.menu nav{display:flex;flex-direction:column;gap:2px}
+.menu nav a{font-family:var(--font-display);font-weight:700;text-transform:uppercase;font-size:clamp(38px,7vw,72px);line-height:1.02;text-decoration:none;padding:6px 0;border-bottom:1px solid rgba(244,239,225,.18)}
+.menu nav a:hover{color:var(--signal)}
+.menu nav a span{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;color:var(--line-quiet);margin-right:14px;vertical-align:middle}
+.menu__foot{margin-top:28px;font-family:var(--font-mono);font-size:var(--text-fine);color:var(--line-quiet);display:flex;gap:24px;flex-wrap:wrap}
+.menu__foot b{color:var(--line);font-weight:500}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);z-index:180;background:var(--signal);color:var(--signal-ink);font-family:var(--font-mono);font-size:13px;padding:12px 20px;border-radius:999px;opacity:0;transition:transform var(--slow) var(--ease),opacity var(--slow) var(--ease);pointer-events:none;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.chat__q{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chat__a{background:rgba(38,36,31,.05);border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.5;min-height:64px}
+.chat__a:empty:before{content:"Ask the assistant — pick a question, or type one below.";color:var(--ink-quiet)}
+.chat__form{display:flex;gap:8px;margin-top:12px}
+.chat__form input{flex:1;min-height:var(--control);border:1px solid var(--card-line);border-radius:999px;padding:0 16px;font:inherit;background:var(--field);color:var(--ink)}
+.skip{position:fixed;left:16px;top:-80px;z-index:300;transition:top .2s}
+.skip:focus{top:16px}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip btn btn--primary" href="#work">Skip the frame. Go to the work.</a>
+
+<!-- Loader / arrival scorecard -->
+<div id="loader" role="status" aria-label="Loading Playframe Photography">
+  <div class="loader__card">
+    <p class="kicker">Playframe Photography · Hyderabad, India · <b>Scorecard</b></p>
+    <p class="loader__name">Playframe</p>
+    <p class="loader__role">A portfolio you can play.</p>
+    <ul class="loader__grid" id="loaderGrid"></ul>
+    <div class="loader__foot"><span>Local rules — Your frame. Play it where it lies. Or put the camera down and just read.</span><span id="loaderPct">0%</span></div>
+    <div class="loader__bar"><i id="loaderBar"></i></div>
+  </div>
+</div>
+<script>
+/* Loader failsafe #1 — independent of every library below: exits on a fixed
+   short delay even if a script fails. */
+setTimeout(function(){var l=document.getElementById('loader');if(l)l.classList.add('done');},2400);
+</script>
+
+<header class="topbar">
+  <a class="brand" href="#top">Playframe<sup>®</sup></a>
+  <p class="topbar__where">You are at: <b id="whereNow">The first frame</b></p>
+  <div class="topbar__acts">
+    <button class="btn" id="guideBtn" type="button">Guide</button>
+    <button class="btn" id="menuBtn" type="button" aria-expanded="false">Menu</button>
+  </div>
+</header>
+
+<main id="top">
+<!-- ============ 1 · THE FIRST FRAME (playable) ============ -->
+<section class="stage" id="stage" aria-label="Playable first frame">
+  <canvas id="course" class="stage__canvas" aria-label="A playable frame: drag back from the ball and let go to shoot it towards the flag."></canvas>
+  <div class="stage__shade"></div>
+  <div class="stage__hud">
+    <div>
+      <h1 class="hud__title">The first<br>frame</h1>
+      <p class="hud__sub">It&rsquo;s your shot. <b>Par 4.</b> <span id="hudWind">Wind 9 SW</span></p>
+    </div>
+    <div class="hud__cells" role="group" aria-label="Round">
+      <div class="cell"><span>Shot</span><b id="hudShot">1</b></div>
+      <div class="cell"><span>To flag</span><b id="hudDist">303 <em>yds</em></b></div>
+      <div class="cell"><span>Lie</span><b id="hudLie">Fairway</b></div>
+      <div class="cell"><span>Played here</span><b id="hudPlayed">612</b></div>
+    </div>
+  </div>
+  <p class="stage__hint" id="stageHint">Pull back. Let go. — or use the arrow keys</p>
+  <div class="stage__foot">
+    <div>
+      <div class="scalebar">
+        <div class="scalebar__bar"><i></i><s style="left:0"></s><s style="left:50%"></s><s style="left:100%"></s></div>
+        <div class="scalebar__nums"><span>0</span><span>50</span><span>100 yds</span></div>
+        <p style="margin:8px 0 0">The bar is 100 yards on your screen.</p>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+        <button class="btn" id="leadersBtn" type="button">Leaders</button>
+        <button class="btn" id="settingsBtn" type="button">Settings</button>
+        <button class="btn btn--primary" id="skipBtn" type="button">Put the camera down — go to the work ↓</button>
+      </div>
+    </div>
+    <aside class="assistant" aria-label="Studio assistant">
+      <p class="assistant__label"><span>Your assistant</span><b>Light meter · on</b></p>
+      <p class="assistant__tip" id="assistantTip">The flag is the clever shot. The left edge of the fairway is the right one.</p>
+      <div class="assistant__row">
+        <button class="btn btn--ink" id="askBtn" type="button">Ask the assistant</button>
+        <button class="btn btn--ink" id="againBtn" type="button">Play it again</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ 2 · INTRO ============ -->
+<section class="section section--deep" id="intro">
+  <div class="wrap">
+    <p class="kicker" data-reveal>Playframe Photography · <b>Hyderabad, India</b></p>
+    <h2 class="display intro__big" data-reveal>Photography<br>is <span class="alt">framing.</span></h2>
+    <p class="lead" data-reveal>Take the right frame, not the clever one. I turn a busy street, a wedding
+      morning, a hard Deccan sun into a clear next frame — one honest picture at a time.</p>
+    <div class="intro__grid">
+      <p class="lead" data-reveal style="margin:0">Twelve years behind the camera, across streets,
+        weddings and long light. The work connects people, places and patience — and every series
+        below is one frame of that round, played in order.</p>
+      <div class="stats" data-reveal>
+        <div class="stat"><b>12</b><span>Years</span></div>
+        <div class="stat"><b>9</b><span>Series</span></div>
+        <div class="stat"><b id="statRound">–</b><span>Your round</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 · THE FRONT NINE ============ -->
+<section class="section section--deep" id="work" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="kicker" data-reveal>Nine frames · <b>nine series</b></p>
+        <h2 class="headline" data-reveal>The front<br>nine</h2>
+      </div>
+      <p data-reveal>Tap a frame to open the series.<br>Every series is one hole, played through.</p>
+    </div>
+    <ol class="holes" id="holes"></ol>
+  </div>
+</section>
+
+<!-- gallery strip -->
+<div class="strip" aria-label="Front nine gallery">
+  <div class="strip__track" id="stripTrack"></div>
+</div>
+<div class="marquee" aria-hidden="true"><span>Playframe <i>✦</i> Hyderabad <i>✦</i> A portfolio you can play <i>✦</i> Playframe <i>✦</i> Hyderabad <i>✦</i> A portfolio you can play <i>✦</i>&nbsp;</span></div>
+
+<!-- ============ 4 · HOW I SHOOT IT ============ -->
+<section class="section section--card" id="method">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="kicker" data-reveal>The pre-shot routine · <b>Four habits, every shoot</b></p>
+        <h2 class="headline" data-reveal>How I<br>shoot it</h2>
+      </div>
+    </div>
+    <div class="habits">
+      <article class="habit" data-reveal><span class="habit__n">01 / HABIT</span><b>Read the light</b><p>Find the question underneath the brief. What people are trying to keep — and what the light is already doing. That&rsquo;s where the frame actually sits.</p><a href="#" data-case="3">See it played · Deccan Light →</a></article>
+      <article class="habit" data-reveal><span class="habit__n">02 / HABIT</span><b>Shoot one first</b><p>Give people something real to respond to. One honest frame the whole room can challenge together. Nobody settles a picture by arguing.</p><a href="#" data-case="6">See it played · Night Market →</a></article>
+      <article class="habit" data-reveal><span class="habit__n">03 / HABIT</span><b>Call the frame</b><p>Show the thinking, not just the work. The line I picked, the frames I left in the bag, and why.</p><a href="#" data-case="4">See it played · Portraits in Doorways →</a></article>
+      <article class="habit" data-reveal><span class="habit__n">04 / HABIT</span><b>Leave the edit clean</b><p>Hand over a set that gets better without me in the room. Shared selects, honest captions, nothing hidden in the bag.</p><a href="#" data-case="9">See it played · Contact Sheets →</a></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 · JOURNEYS ============ -->
+<section class="section section--deep" id="journeys">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="kicker" data-reveal>Frames played · <b>2014 to now</b></p>
+        <h2 class="headline" data-reveal>A few places.<br>One eye.</h2>
+      </div>
+    </div>
+    <ol class="journey">
+      <li data-reveal><p class="journey__when"><b>2025 — now</b>Playframe, Hyderabad</p><div><h3>The studio</h3><p>A small studio, one camera bag, and the work connects everything in play: streets, weddings, portraits and print. From first light to last frame, the next shot is one people can take with confidence.</p></div></li>
+      <li data-reveal><p class="journey__when"><b>2022 — 2025</b>The Deccan series</p><div><h3>Hard sun, soft shadows</h3><p>Three years chasing the same light across the Deccan — mornings in the old city, evenings on the coast. The series that taught the studio to wait.</p></div></li>
+      <li data-reveal><p class="journey__when"><b>2019 — 2022</b>Editorial &amp; commercial</p><div><h3>Briefs, on brief</h3><p>Lookbooks, menus, shopfronts and small brands. The game grew past a single frame: one way of seeing, carried across every kind of job.</p></div></li>
+      <li data-reveal><p class="journey__when"><b>2016 — 2019</b>Weddings &amp; families</p><div><h3>A day, told in order</h3><p>First on the tee at dawn, last to leave after the final dance. Ceremonies, chaos and quiet in-between frames — and a set the family actually opens again.</p></div></li>
+      <li data-reveal><p class="journey__when"><b>2014 — 2016</b>First roll</p><div><h3>Streets of Hyderabad</h3><p>Where the bag got filled. One borrowed camera, one roll a week, and the city teaching the eye what a frame is.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 6 · CLUBHOUSE ============ -->
+<section class="section section--deep" id="studio">
+  <div class="wrap club">
+    <div>
+      <p class="kicker" data-reveal>The clubhouse · <b>Off the course</b></p>
+      <h2 class="headline" data-reveal>Still<br>curious.<br>Always.</h2>
+      <p class="lead" data-reveal>Twelve years in, and I still get excited when a well-made frame comes
+        together. It&rsquo;s the one clean shot that brings you back the next morning. I tend to dig
+        deeper into things than I probably should — but that&rsquo;s just curiosity taking over.</p>
+      <div class="club__also" data-reveal><span>Also shot with</span><b>Film</b><b>Digital</b><b>Phone</b><p style="color:var(--line-quiet);font-size:15px;margin:10px 0 0">Whatever is in the bag. The camera is the club — the eye is the swing.</p></div>
+    </div>
+    <figure data-reveal>
+      <img src="assets/studio.jpg" alt="Photographer at work with a camera" loading="lazy" onerror="this.style.opacity='0'">
+      <figcaption>On location — Hyderabad, India · Frame 04 of the day</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 7 · ON THE BOARD ============ -->
+<section class="section section--card" id="board">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="kicker" data-reveal>On the board · <b>A nod to the work</b></p>
+        <h2 class="headline" data-reveal>Selected<br>&amp; shown</h2>
+      </div>
+      <p data-reveal>Two frames from the board.<br>The goal is all of them.</p>
+    </div>
+    <div class="board">
+      <article class="board__item" data-reveal><span>Group show · 2025</span><b>Old City, printed large</b><p>Three frames from Monsoon Streets, shown with a Hyderabad photography collective. The goal: all of them, one day.</p></article>
+      <article class="board__item" data-reveal><span>Feature · 2026</span><b>The Deccan, in print</b><p>Deccan Light featured in a photography annual — twelve pages, one long morning of hard sun.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8 · THE 19TH HOLE ============ -->
+<section class="section section--deep closer" id="contact">
+  <div class="wrap">
+    <p class="kicker" data-reveal>The 19th hole · <b>Round over</b> · Hyderabad, India</p>
+    <h2 class="display closer__big" data-reveal>Have a<br>shoot in<br><span class="alt">mind?</span></h2>
+    <p class="lead" data-reveal>Ask the assistant — or write to the studio. Tell us the day, the place
+      and the one frame you can already see. We&rsquo;ll bring the rest.</p>
+    <div class="closer__row" data-reveal>
+      <button class="btn btn--primary btn--big" id="askBtn2" type="button">Ask the assistant</button>
+      <a class="btn btn--big" href="mailto:hello@playframe.photography">hello@playframe.photography</a>
+      <button class="btn btn--big" id="backBtn" type="button">Back to the first frame ↑</button>
+    </div>
+    <footer class="foot">
+      <div>© 2026 Playframe Photography · Hyderabad, India<br><span style="color:var(--line-quiet)">An imaginary studio. A portfolio you can play.</span></div>
+      <div class="foot__score">
+        <span>Playing as</span><b>You</b><span>Low round</span><b id="footLow">–</b>
+        <span>Shots played here</span><b id="footPlayed">612</b>
+      </div>
+      <div><a href="#contact">Instagram ↗</a><br><a href="#top">How it&rsquo;s built ↗</a></div>
+    </footer>
+  </div>
+</section>
+</main>
+
+<!-- menu overlay -->
+<div class="menu" id="menu" role="dialog" aria-label="Course menu">
+  <nav>
+    <a href="#stage" data-nav><span>01</span>The first frame</a>
+    <a href="#intro" data-nav><span>02</span>Framing</a>
+    <a href="#work" data-nav><span>03</span>The front nine</a>
+    <a href="#method" data-nav><span>04</span>How I shoot it</a>
+    <a href="#journeys" data-nav><span>05</span>Journeys</a>
+    <a href="#studio" data-nav><span>06</span>The clubhouse</a>
+    <a href="#contact" data-nav><span>07</span>The 19th hole</a>
+  </nav>
+  <div class="menu__foot"><span>Playing as <b>You</b></span><span>Your round <b id="menuRound">–</b></span><span>Low round <b id="menuLow">–</b></span><span>Shots played here <b>612</b></span></div>
+</div>
+
+<!-- guide -->
+<dialog id="guideDlg"><div class="sheet">
+  <button class="btn btn--ink sheet__x" data-close type="button">Close ✕</button>
+  <p class="kicker">Guide · The first frame · Par 4</p>
+  <h2>How to play</h2>
+  <p>Pull back from the ball. Let go. The further you pull, the harder the swing. The ring round the ball shows how hard.</p>
+  <div class="keys">
+    <kbd>Mouse / thumb</kbd><p>Drag back from the ball and let go to shoot.</p>
+    <kbd>Tab</kbd><p>Go to the ball.</p>
+    <kbd>← →</kbd><p>Aim.</p>
+    <kbd>↑ ↓</kbd><p>Set the distance — ten yards a press.</p>
+    <kbd>Enter</kbd><p>Shoot.</p>
+    <kbd>Space (hold)</kbd><p>Fill the power ring, and let go to shoot.</p>
+    <kbd>⌘ /</kbd><p>Open this guide from anywhere.</p>
+    <kbd>Esc</kbd><p>Close it.</p>
+  </div>
+  <h2 style="font-size:26px;margin-top:26px">What the lines mean</h2>
+  <p><b style="color:var(--ink)">Other visitors</b> — the last strokes played on this frame, in chalk.<br>
+  <b style="color:var(--ink)">Wet</b> — a ring where a ball went in the water.<br>
+  <b style="color:var(--ink)">Yours</b> — your own strokes, in yellow.</p>
+  <p>Play it where it lies. The ball flies shorter out of the rough and shorter again out of sand. On the green you putt. Water costs a shot — so does a ball hit off the map. Either way it comes back to where you shot it from. Par is four.</p>
+  <p>Or put the camera down and just read. Playing is optional. The work is one scroll down.</p>
+</div></dialog>
+
+<!-- leaders -->
+<dialog id="leadersDlg"><div class="sheet">
+  <button class="btn btn--ink sheet__x" data-close type="button">Close ✕</button>
+  <p class="kicker">Leaders · Low rounds on the first frame, par 4</p>
+  <h2>Leaders</h2>
+  <table class="leaders"><thead><tr><th>Pos</th><th>Player</th><th>Shots</th><th>To par</th></tr></thead><tbody id="leadersBody"></tbody></table>
+  <p style="margin-top:14px">Made with a canvas, Lenis smooth scroll and GSAP — drawn live in your browser, no tee time required.</p>
+</div></dialog>
+
+<!-- settings -->
+<dialog id="settingsDlg"><div class="sheet">
+  <button class="btn btn--ink sheet__x" data-close type="button">Close ✕</button>
+  <p class="kicker">Settings</p>
+  <h2>Settings</h2>
+  <p><label style="display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px"><input type="checkbox" id="stillChk"> Hold the course still — stops the water, the flag, the trees and the leaves.</label></p>
+  <p><label style="display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px"><input type="checkbox" id="soundChk"> Sound — a soft click on every shot. (Off by default.)</label></p>
+  <p>Your ball and your low round are saved on this device only. Nothing leaves the browser.</p>
+</div></dialog>
+
+<!-- assistant / caddie -->
+<dialog id="askDlg"><div class="sheet">
+  <button class="btn btn--ink sheet__x" data-close type="button">Close ✕</button>
+  <p class="kicker">Your assistant · Ask me anything</p>
+  <h2>Ask the assistant</h2>
+  <div class="chat__q">
+    <button class="btn btn--ink" data-q="shoot" type="button">What do you shoot?</button>
+    <button class="btn btn--ink" data-q="work" type="button">How does a shoot work?</button>
+    <button class="btn btn--ink" data-q="where" type="button">Where are you based?</button>
+    <button class="btn btn--ink" data-q="play" type="button">How do I play this page?</button>
+  </div>
+  <div class="chat__a" id="chatA" aria-live="polite"></div>
+  <form class="chat__form" id="chatForm"><input id="chatInput" type="text" placeholder="Ask about a series, a shoot, a frame…" aria-label="Ask the assistant"><button class="btn btn--primary" type="submit">Ask</button></form>
+</div></dialog>
+
+<!-- case sheet -->
+<dialog id="caseDlg"><div class="sheet case-sheet" id="caseSheet"></div></dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="vendor/lenis.min.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduced)document.documentElement.classList.add('no-motion');
+
+/* ---------- data: nine series (invented brand facts only) ---------- */
+var IMGMAP={'1470071459604-3b5ec3a7fe05':'assets/s1-monsoon.jpg','1519741497674-611481863552':'assets/s2-wedding.jpg','1506905925346-21bda4d32df4':'assets/s3-deccan.jpg','1544005313-94ddf0286df2':'assets/s4-doorways.jpg','1507525428034-b723cf961d3e':'assets/s5-coast.jpg','1470229722913-7c0e2dbbafd3':'assets/s6-night.jpg','1452587925148-ce544e77e70d':'assets/s7-hands.jpg','1500382017468-9049fed747ef':'assets/s8-home.jpg','1516035069371-29a1b244cc32':'assets/s9-contact.jpg','1471341971476-ae15ff5dd4ea':'assets/studio.jpg','1524504388940-b1c1722653e1':'assets/g1.jpg','1534528741775-53994a69daeb':'assets/g2.jpg','1506794778202-cad84cf45f1d':'assets/g3.jpg','1511285560929-80b456fea0bc':'assets/g4.jpg','1469474968028-56623f02e42e':'assets/g5.jpg','1520854221256-17451cc331bf':'assets/g6.jpg','1502920917128-1aa500764cbd':'assets/g7.jpg','1494790108377-be9c29b29330':'assets/g8.jpg'};
+var U=function(id,w){return IMGMAP[id]||('assets/'+id+'.jpg')};
+var SERIES=[
+ {n:1,par:4,title:'Monsoon Streets',place:'Old City, Hyderabad',line:'Rain, and the city keeps walking.',img:U('1470071459604-3b5ec3a7fe05'),frames:'24 frames',light:'Overcast, 7:10 am',season:'Monsoon',
+  frame:'The first rain of the season, and the old city did not hurry. I stood under a shop awning with one camera and waited for the street to arrange itself.',
+  lightT:'Flat grey light is a gift: no hard shadows, every colour true. I exposed for the wet road and let the sky go white.',
+  stayed:'Twenty-four frames. Four made the set. The rest stayed in the bag — a good round is mostly the shots you do not take.'},
+ {n:2,par:4,title:'The Wedding Album',place:'A wedding, Hyderabad',line:'A day, told in order.',img:U('1519741497674-611481863552'),frames:'180 frames',light:'Mixed — hall, sun, fairy lights',season:'Winter',
+  frame:'Two families, one long day, no second takes. The brief was simple: tell it in order, and do not miss the quiet parts.',
+  lightT:'Three kinds of light in one day. I stopped chasing perfect white balance and let each room keep its own colour.',
+  stayed:'A set the family actually opens again. The dancing got the cheers; the two minutes of silence before the ceremony got the frame on the wall.'},
+ {n:3,par:3,title:'Deccan Light',place:'The Deccan plateau',line:'Hard sun, soft shadows.',img:U('1506905925346-21bda4d32df4'),frames:'31 frames',light:'Hard sun, 11:40 am',season:'Summer',
+  frame:'The brief I gave myself: shoot at noon, when every sensible photographer is indoors. The Deccan does not forgive — and does not flatter either.',
+  lightT:'I underexposed a stop and let the shadows go black. The picture is the edge between the two.',
+  stayed:'Thirty-one frames from three summers. Twelve pages in print, one long morning of hard sun.'},
+ {n:4,par:4,title:'Portraits in Doorways',place:'Doorways across the city',line:'Sit. Look. Hold still.',img:U('1544005313-94ddf0286df2'),frames:'18 frames',light:'Doorway shade, open sky',season:'All year',
+  frame:'A doorway is a studio with one softbox — the sky. I asked people to sit where they already were, and to look at the camera like a neighbour.',
+  lightT:'Shade on the face, bright street behind. I exposed for the face and let the street burn out to white.',
+  stayed:'Eighteen portraits, eighteen doorways. Nobody posed; everybody held still for exactly one frame.'},
+ {n:5,par:5,title:'The Coast, Off-Season',place:'The coast, off-season',line:'Empty beach, full frame.',img:U('1507525428034-b723cf961d3e'),frames:'22 frames',light:'Low sun, sea haze',season:'Monsoon edge',
+  frame:'The beach with the crowds gone. One shack open, one boat out, and the whole frame to yourself — the longest hole on the course.',
+  lightT:'Sea haze eats contrast. I shot into the sun and kept the shadows; the picture is mostly air.',
+  stayed:'Twenty-two frames, and the emptiest one is the cover. Par five, because the walk to the flag is the point.'},
+ {n:6,par:4,title:'Night Market',place:'Night market, Hyderabad',line:'Neon does the lighting.',img:U('1470229722913-7c0e2dbbafd3'),frames:'40 frames',light:'Neon + tungsten',season:'Winter nights',
+  frame:'After dark the market lights itself. My job was to stand still, let the crowd move through the frame, and not get in the way of the colour.',
+  lightT:'No flash, ever. I opened up, slowed down, and let the neon paint the faces.',
+  stayed:'Forty frames, most of them blurred on purpose. The sharp ones are the ones where someone looked straight at me.'},
+ {n:7,par:3,title:'Hands at Work',place:'Workshops & kitchens',line:'The city, making things.',img:U('1452587925148-ce544e77e70d'),frames:'16 frames',light:'Window light, dust in the air',season:'All year',
+  frame:'The shortest hole, and the closest one. Hands, tools, steam — the city making things while nobody watches.',
+  lightT:'One window, one direction. I never moved the light; I moved myself until the hands were in it.',
+  stayed:'Sixteen frames. Every one of them is somebody mid-sentence with their hands.'},
+ {n:8,par:3,title:'The Long Way Home',place:'A road, a bus, a window seat',line:'A road, a bus, a window seat.',img:U('1500382017468-9049fed747ef'),frames:'19 frames',light:'Golden hour, moving',season:'Harvest',
+  frame:'The last bus out, the long way home. Fields, dust, and the sun dropping faster than the bus could go.',
+  lightT:'Golden hour through a dirty window. I cleaned one small circle with my sleeve and shot through that.',
+  stayed:'Nineteen frames from one ride. The window seat is the cheapest studio in the world.'},
+ {n:9,par:4,title:'Contact Sheets, 2014–26',place:'The archive',line:'Twelve years, answered back.',img:U('1516035069371-29a1b244cc32'),frames:'4,800 frames',light:'Every kind',season:'2014 — now',
+  frame:'The ninth hole is the archive itself: twelve years of contact sheets, and a portfolio that answered back.',
+  lightT:'Every kind of light, every mistake, every lesson — kept in order, so the next shoot starts one frame ahead.',
+  stayed:'4,800 frames. Nine series. One eye, still learning. Ask the assistant about any of them.'}
+];
+var STRIP=[
+ {img:U('1524504388940-b1c1722653e1',900),cap:'Portrait — <b>Frame 04</b>'},
+ {img:U('1534528741775-53994a69daeb',900),cap:'Portrait — <b>Frame 07</b>'},
+ {img:U('1506794778202-cad84cf45f1d',900),cap:'Portrait — <b>Frame 02</b>'},
+ {img:U('1511285560929-80b456fea0bc',900),cap:'Wedding — <b>Frame 11</b>'},
+ {img:U('1469474968028-56623f02e42e',900),cap:'Deccan — <b>Frame 19</b>'},
+ {img:U('1520854221256-17451cc331bf',900),cap:'Wedding — <b>Frame 06</b>'},
+ {img:U('1502920917128-1aa500764cbd',900),cap:'On location — <b>Frame 01</b>'},
+ {img:U('1494790108377-be9c29b29330',900),cap:'Portrait — <b>Frame 09</b>'}
+];
+
+/* ---------- loader ---------- */
+var loader=$('#loader'),pct=0,loaderDone=false;
+function hideLoader(){if(loaderDone)return;loaderDone=true;if(loader)loader.classList.add('done');}
+var li=setInterval(function(){pct=Math.min(100,pct+Math.ceil(Math.random()*14));var b=$('#loaderBar'),p=$('#loaderPct');if(b)b.style.width=pct+'%';if(p)p.textContent=pct+'%';if(pct>=100){clearInterval(li);setTimeout(hideLoader,250);}},110);
+setTimeout(hideLoader,2200); /* failsafe #2 */
+$('#loaderGrid').innerHTML=SERIES.map(function(s){
+  return '<li><span>'+String(s.n).padStart(2,'0')+'</span><b>'+s.title+'</b><i>'+s.place+'</i><span>Par '+s.par+'</span></li>';
+}).join('');
+
+/* ---------- render holes + strip ---------- */
+$('#holes').innerHTML=SERIES.map(function(s){
+  return '<li class="hole" data-reveal><button type="button" data-case="'+s.n+'" aria-label="Open series '+s.title+'">'
+  +'<span class="hole__no">'+String(s.n).padStart(2,'0')+'</span>'
+  +'<span class="hole__name">'+s.title+'</span>'
+  +'<span class="hole__meta"><b>'+s.place+'</b>'+s.frames+'</span>'
+  +'<span class="hole__line">'+s.line+'</span>'
+  +'<span class="hole__par"><b>Par '+s.par+'</b>View the series →</span>'
+  +'<img class="hole__thumb" src="'+s.img+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
+  +'</button></li>';
+}).join('');
+$('#stripTrack').innerHTML=STRIP.map(function(f){
+  return '<figure><div class="strip__ph"><img src="'+f.img+'" alt="" loading="lazy" onerror="this.style.opacity=\'0\'"></div><figcaption><span>'+f.cap+'</span><span>Playframe</span></figcaption></figure>';
+}).join('');
+
+/* ---------- toast ---------- */
+var toastEl=$('#toast'),toastT=null;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('show')},3200);}
+
+/* ---------- dialogs ---------- */
+function openDlg(id){var d=$(id);if(d&&d.showModal)d.showModal();}
+function wireClose(scope){$$('[data-close]',scope).forEach(function(b){b.addEventListener('click',function(){var d=b.closest('dialog');if(d)d.close();});});}
+$$('dialog').forEach(wireClose);
+$$('dialog').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d)d.close();});});
+
+/* case sheet */
+function openCase(n){
+  var s=SERIES[n-1];if(!s)return;
+  $('#caseSheet').innerHTML='<button class="btn btn--ink sheet__x" data-close type="button">Close ✕</button>'
+  +'<p class="kicker">Frame '+String(s.n).padStart(2,'0')+' · Par '+s.par+' · '+s.place+'</p>'
+  +'<h2>'+s.title+'</h2><p>'+s.line+'</p>'
+  +'<img src="'+s.img+'" alt="'+s.title+' — Playframe Photography" onerror="this.style.opacity=\'0\'">'
+  +'<div class="case__facts"><div><span>Frames</span><b>'+s.frames+'</b></div><div><span>Light</span><b>'+s.light+'</b></div><div><span>Place</span><b>'+s.place+'</b></div><div><span>Season</span><b>'+s.season+'</b></div></div>'
+  +'<div class="case__secs"><h3>The frame</h3><p>'+s.frame+'</p><h3>The light</h3><p>'+s.lightT+'</p><h3>What stayed</h3><p>'+s.stayed+'</p></div>'
+  +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:22px"><button class="btn btn--primary" id="caseAsk" type="button">Ask the assistant about it</button><button class="btn btn--ink" data-close type="button">Back to the front nine</button></div>';
+  wireClose($('#caseSheet'));
+  var ask=$('#caseAsk');if(ask)ask.addEventListener('click',function(){$('#caseDlg').close();answer('series',s);openDlg('#askDlg');});
+  openDlg('#caseDlg');
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-case]');if(!t)return;e.preventDefault();openCase(+t.getAttribute('data-case'));
+});
+
+/* leaders */
+var LEADERS=[['1','Guest — Chennai','3','−1'],['2','Guest — Kochi','4','E'],['3','Guest — Pune','4','E'],['4','Guest — Hyderabad','5','+1']];
+function renderLeaders(){
+  var low=null;try{low=JSON.parse(localStorage.getItem('pf-low')||'null')}catch(_){}
+  var rows=LEADERS.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>'}).join('');
+  rows+='<tr class="you"><td>—</td><td>You</td><td>'+(low===null?'–':low)+'</td><td>'+(low===null?'–':(low<4?'−'+(4-low):low===4?'E':'+'+(low-4)))+'</td></tr>';
+  $('#leadersBody').innerHTML=rows;
+}
+renderLeaders();
+
+/* assistant */
+var ANSWERS={
+ shoot:'Streets, weddings, portraits and the long Deccan light — nine series on this page, each one a hole played in order. Start at the front nine.',
+ work:'Tell us the day, the place and the one frame you can already see. We shoot, we edit clean, and we hand over a set you will actually open again.',
+ where:'Hyderabad, India. The studio shoots across the city and out to the coast — wherever the light is.',
+ play:'Drag back from the ball on the first frame and let go to shoot. Arrow keys aim and set distance, Enter shoots, hold Space for power. Or put the camera down and scroll — the work is one scroll down.',
+ series:null
+};
+function answer(kind,s){
+  var el=$('#chatA');
+  if(kind==='series'&&s){el.textContent=s.title+' — '+s.place+'. '+s.frames+', '+s.light.toLowerCase()+'. '+s.stayed;return;}
+  el.textContent=ANSWERS[kind]||'Good question. The short answer: one honest frame at a time. Pick a series on the front nine and we can talk about that one.';
+}
+$$('#askDlg [data-q]').forEach(function(b){b.addEventListener('click',function(){answer(b.getAttribute('data-q'));});});
+$('#chatForm').addEventListener('submit',function(e){e.preventDefault();var v=$('#chatInput').value.trim();if(!v)return;$('#chatInput').value='';answer('free');});
+$('#askBtn').addEventListener('click',function(){openDlg('#askDlg');});
+$('#askBtn2').addEventListener('click',function(){openDlg('#askDlg');});
+
+/* menu / guide / leaders / settings */
+var menu=$('#menu'),menuBtn=$('#menuBtn');
+function setMenu(open){menu.classList.toggle('open',open);menuBtn.setAttribute('aria-expanded',open?'true':'false');menuBtn.textContent=open?'Close':'Menu';}
+menuBtn.addEventListener('click',function(){setMenu(!menu.classList.contains('open'));});
+$$('#menu [data-nav]').forEach(function(a){a.addEventListener('click',function(){setMenu(false);});});
+$('#guideBtn').addEventListener('click',function(){openDlg('#guideDlg');});
+$('#leadersBtn').addEventListener('click',function(){renderLeaders();openDlg('#leadersDlg');});
+$('#settingsBtn').addEventListener('click',function(){openDlg('#settingsDlg');});
+document.addEventListener('keydown',function(e){
+  if((e.metaKey||e.ctrlKey)&&e.key==='/'){e.preventDefault();openDlg('#guideDlg');}
+  if(e.key==='Escape'&&menu.classList.contains('open'))setMenu(false);
+});
+$('#backBtn').addEventListener('click',function(){scrollToEl('#stage');});
+$('#skipBtn').addEventListener('click',function(){scrollToEl('#work');});
+
+/* ---------- smooth scroll (Lenis) + GSAP ---------- */
+var lenis=null;
+function scrollToEl(sel){var el=$(sel);if(!el)return;if(lenis)lenis.scrollTo(el,{offset:0});else el.scrollIntoView({behavior:reduced?'auto':'smooth'});}
+$$('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){var id=a.getAttribute('href');if(id.length>1&&$(id)){e.preventDefault();scrollToEl(id);}});
+});
+try{
+  if(!reduced&&window.Lenis){lenis=new Lenis({duration:1.15,smoothWheel:true});}
+}catch(_){lenis=null;}
+try{
+  if(!reduced&&window.gsap&&window.ScrollTrigger){
+    gsap.registerPlugin(ScrollTrigger);
+    if(lenis){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(function(t){lenis.raf(t*1000);});gsap.ticker.lagSmoothing(0);}
+    $$('[data-reveal]').forEach(function(el){gsap.from(el,{y:44,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}});});
+    $$('.strip img').forEach(function(img){gsap.fromTo(img,{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{trigger:img,start:'top bottom',end:'bottom top',scrub:true}});});
+    gsap.to('#stripTrack',{x:function(){return -(document.getElementById('stripTrack').scrollWidth-window.innerWidth);},ease:'none',scrollTrigger:{trigger:'.strip',start:'top bottom',end:'bottom top',scrub:1}});
+    gsap.to('.marquee span',{xPercent:-50,ease:'none',duration:22,repeat:-1});
+  }else if(lenis){(function raf(t){lenis.raf(t);requestAnimationFrame(raf);})(0);}
+}catch(_){/* motion is enhancement only; page stays readable */}
+if(!lenis){/* native scroll: nothing to wire */}
+window.addEventListener('load',function(){setTimeout(hideLoader,300);});
+
+/* ---------- playable canvas: the first frame ---------- */
+var cv=$('#course'),ctx=cv.getContext('2d');
+var W=1000,H=620,scale=1,dpr=1,offX=0,offY=0,viewW=1000,viewX0=0;
+var FLAG={x:820,y:210},TEE={x:140,y:480};
+var POND={x:560,y:330,rx:95,ry:52},SAND={x:700,y:430,rx:70,ry:34};
+var TREES=[{x:120,y:120},{x:330,y:90},{x:920,y:330},{x:880,y:520},{x:430,y:540},{x:60,y:330}];
+var ball={x:TEE.x,y:TEE.y,vx:0,vy:0,moving:false};
+var lastSafe={x:TEE.x,y:TEE.y};
+var taken=0,holed=false,power=0,aimAng=-0.6,aimDist=120,charging=false,chargeT=0;
+var still=false,soundOn=false;
+var myTrail=[],myStrokes=[];
+try{var saved=JSON.parse(localStorage.getItem('pf-ball')||'null');if(saved&&saved.x){ball.x=saved.x;ball.y=saved.y;lastSafe={x:saved.x,y:saved.y};taken=saved.taken||0;}}catch(_){}
+function saveBall(){try{localStorage.setItem('pf-ball',JSON.stringify({x:Math.round(ball.x),y:Math.round(ball.y),taken:taken}));}catch(_){}}
+function seedRand(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+var rnd=seedRand(20261130);
+var others=[];for(var i=0;i<12;i++){var pts=[],px=TEE.x+(rnd()*40-20),py=TEE.y+(rnd()*30-15);for(var k=0;k<4;k++){px+=(FLAG.x-TEE.x)/4+(rnd()*90-45);py+=(FLAG.y-TEE.y)/4+(rnd()*70-35);pts.push([px,py]);}others.push({pts:pts,wet:rnd()<0.25});}
+function resize(){
+  var r=cv.parentElement.getBoundingClientRect();
+  dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=Math.max(320,r.width)*dpr;cv.height=Math.max(420,r.height)*dpr;
+  var portrait=r.width<r.height&&r.width<640;
+  viewW=portrait?800:1000;viewX0=portrait?60:0;
+  scale=Math.min(cv.width/viewW,cv.height/H);
+  offX=(cv.width-viewW*scale)/2-viewX0*scale;
+  offY=(cv.height-H*scale)/2;
+}
+window.__pfBallScreen=function(){var r=cv.getBoundingClientRect();return {x:r.left+(ball.x*scale+offX)/dpr,y:r.top+(ball.y*scale+offY)/dpr};};
+window.addEventListener('resize',resize);resize();
+function distToFlag(){var dx=FLAG.x-ball.x,dy=FLAG.y-ball.y;return Math.round(Math.sqrt(dx*dx+dy*dy)*0.42);}
+function lieAt(x,y){
+  var dx=(x-POND.x)/POND.rx,dy=(y-POND.y)/POND.ry;if(dx*dx+dy*dy<1)return 'Water';
+  dx=(x-SAND.x)/SAND.rx;dy=(y-SAND.y)/SAND.ry;if(dx*dx+dy*dy<1)return 'Sand';
+  var df=Math.sqrt((x-FLAG.x)*(x-FLAG.x)+(y-FLAG.y)*(y-FLAG.y));if(df<95)return 'Green';
+  var t=((x-TEE.x)*(FLAG.x-TEE.x)+(y-TEE.y)*(FLAG.y-TEE.y))/((FLAG.x-TEE.x)*(FLAG.x-TEE.x)+(FLAG.y-TEE.y)*(FLAG.y-TEE.y));
+  t=Math.max(0,Math.min(1,t));var cx=TEE.x+t*(FLAG.x-TEE.x),cy=TEE.y+t*(FLAG.y-TEE.y);
+  var d=Math.sqrt((x-cx)*(x-cx)+(y-cy)*(y-cy));return d<85?'Fairway':'Rough';
+}
+function updateHUD(){
+  $('#hudShot').textContent=holed?taken:taken+1;
+  $('#hudDist').innerHTML=distToFlag()+' <em>yds</em>';
+  $('#hudLie').textContent=lieAt(ball.x,ball.y);
+  var low=null;try{low=JSON.parse(localStorage.getItem('pf-low')||'null')}catch(_){}
+  $('#statRound').textContent=taken>0?taken+' shots':'–';
+  $('#menuRound').textContent=taken>0?taken+' shots':'–';
+  $('#footLow').textContent=low===null?'–':low;$('#menuLow').textContent=low===null?'–':low;
+}
+var TIPS=['The flag is the clever shot. The left edge of the fairway is the right one.','Water right. Favour the left — the pond eats brave frames.','On the green, putt. Soft hands, straight line.','Wind 9 from the south-west. Aim a touch right and let it carry.','Rough steals distance. Take one more club of power.'];
+function tip(i){$('#assistantTip').textContent=TIPS[i%TIPS.length];}
+function shoot(angle,pow){
+  if(ball.moving||holed)return;
+  taken++;
+  lastSafe={x:ball.x,y:ball.y};
+  var sp=pow*16;ball.vx=Math.cos(angle)*sp;ball.vy=Math.sin(angle)*sp;ball.moving=true;
+  myTrail=[{x:ball.x,y:ball.y}];myStrokes.push({x0:lastSafe.x,y0:lastSafe.y});
+  if(soundOn){try{var a=new (window.AudioContext||window.webkitAudioContext)();var o=a.createOscillator(),g=a.createGain();o.frequency.value=520;g.gain.setValueAtTime(.06,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.12);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.13);}catch(_){}}
+  $('#stageHint').classList.add('gone');
+}
+function step(){
+  if(ball.moving){
+    ball.x+=ball.vx;ball.y+=ball.vy;
+    var lie=lieAt(ball.x,ball.y);
+    var fr=lie==='Sand'?0.90:lie==='Rough'?0.955:lie==='Green'?0.97:0.982;
+    ball.vx*=fr;ball.vy*=fr;
+    ball.vx+=0.012; /* wind 9 SW: gentle push */
+    myTrail.push({x:ball.x,y:ball.y});if(myTrail.length>90)myTrail.shift();
+    var sp=Math.sqrt(ball.vx*ball.vx+ball.vy*ball.vy);
+    if(lie==='Water'){ball.moving=false;taken++;ball.x=lastSafe.x;ball.y=lastSafe.y;toast('Wet. Plus one — back where you shot it from.');tip(1);updateHUD();saveBall();return;}
+    if(ball.x<0||ball.x>W||ball.y<0||ball.y>H){ball.moving=false;taken++;ball.x=lastSafe.x;ball.y=lastSafe.y;toast('Out of bounds. Plus one — back where you shot it from.');updateHUD();saveBall();return;}
+    if(sp<0.25){
+      ball.moving=false;ball.vx=ball.vy=0;
+      var d=Math.sqrt((ball.x-FLAG.x)*(ball.x-FLAG.x)+(ball.y-FLAG.y)*(ball.y-FLAG.y));
+      if(d<16){
+        holed=true;
+        var low=null;try{low=JSON.parse(localStorage.getItem('pf-low')||'null')}catch(_){}
+        if(low===null||taken<low){try{localStorage.setItem('pf-low',JSON.stringify(taken))}catch(_){}}
+        toast('In the frame — '+taken+' shots. That is the round. Play it again?');
+        tip(0);
+      }else{
+        var l=lieAt(ball.x,ball.y);tip(l==='Sand'?4:l==='Rough'?4:l==='Green'?2:0);
+      }
+      updateHUD();saveBall();
+    }
+  }
+  updateHUD();
+}
+function draw(t){
+  ctx.setTransform(scale,0,0,scale,offX,offY);
+  ctx.clearRect(-100,-100,W+200,H+200);
+  /* turf stripes */
+  for(var i=0;i<10;i++){ctx.fillStyle=i%2?'#0F7B3F':'#0C6B37';ctx.fillRect(i*100,0,100,H);}
+  ctx.fillStyle='rgba(6,56,31,.25)';ctx.fillRect(0,0,W,H);
+  /* fairway band */
+  ctx.strokeStyle='#149A4E';ctx.lineCap='round';ctx.lineWidth=170;
+  ctx.beginPath();ctx.moveTo(TEE.x,TEE.y);ctx.quadraticCurveTo(430,430,FLAG.x,FLAG.y);ctx.stroke();
+  ctx.strokeStyle='rgba(244,239,225,.14)';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(TEE.x,TEE.y);ctx.quadraticCurveTo(430,430,FLAG.x,FLAG.y);ctx.stroke();
+  /* sand */
+  ctx.fillStyle='#E8D9A8';ctx.beginPath();ctx.ellipse(SAND.x,SAND.y,SAND.rx,SAND.ry,0.3,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='rgba(38,36,31,.12)';ctx.beginPath();ctx.ellipse(SAND.x,SAND.y,SAND.rx*0.7,SAND.ry*0.6,0.3,0,Math.PI*2);ctx.fill();
+  /* water */
+  var wob=still?0:Math.sin(t/900)*3;
+  ctx.fillStyle='#0A4F2B';ctx.beginPath();ctx.ellipse(POND.x,POND.y+wob,POND.rx,POND.ry,0,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='rgba(244,239,225,.35)';ctx.lineWidth=2;
+  ctx.beginPath();ctx.ellipse(POND.x,POND.y+wob,POND.rx*0.7,POND.ry*0.6,0,0.4,2.2);ctx.stroke();
+  ctx.beginPath();ctx.ellipse(POND.x,POND.y+wob,POND.rx*0.45,POND.ry*0.4,0,2.6,4.4);ctx.stroke();
+  /* trees */
+  TREES.forEach(function(tr,i){var sw=still?0:Math.sin(t/1400+i)*2;
+    ctx.fillStyle='#06381F';ctx.beginPath();ctx.arc(tr.x+sw,tr.y,26,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#0F7B3F';ctx.beginPath();ctx.arc(tr.x+sw-6,tr.y-8,16,0,Math.PI*2);ctx.fill();});
+  /* green + hole + flag */
+  ctx.fillStyle='#17A854';ctx.beginPath();ctx.arc(FLAG.x,FLAG.y,58,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#010A05';ctx.beginPath();ctx.arc(FLAG.x,FLAG.y,13,0,Math.PI*2);ctx.fill();
+  var wave=still?0:Math.sin(t/300)*4;
+  ctx.strokeStyle='#F4EFE1';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(FLAG.x,FLAG.y);ctx.lineTo(FLAG.x,FLAG.y-86);ctx.stroke();
+  ctx.fillStyle='#E4FF3A';ctx.beginPath();ctx.moveTo(FLAG.x,FLAG.y-86);ctx.lineTo(FLAG.x+34+wave,FLAG.y-74);ctx.lineTo(FLAG.x,FLAG.y-62);ctx.closePath();ctx.fill();
+  /* other visitors: chalk strokes */
+  ctx.strokeStyle='rgba(244,239,225,.5)';ctx.lineWidth=1.6;ctx.setLineDash([2,5]);
+  others.forEach(function(o){ctx.beginPath();ctx.moveTo(TEE.x,TEE.y);o.pts.forEach(function(p){ctx.lineTo(p[0],p[1]);});ctx.stroke();
+    if(o.wet){ctx.beginPath();ctx.arc(POND.x+(o.pts.length*7%40)-20,POND.y,9,0,Math.PI*2);ctx.stroke();}});
+  ctx.setLineDash([]);
+  /* your strokes: yellow */
+  ctx.strokeStyle='#E4FF3A';ctx.lineWidth=2.4;
+  myStrokes.forEach(function(){});
+  if(myTrail.length>1){ctx.beginPath();ctx.moveTo(myTrail[0].x,myTrail[0].y);myTrail.forEach(function(p){ctx.lineTo(p.x,p.y);});ctx.stroke();}
+  /* aim */
+  if(aiming){
+    var dx=aimCur.x-ball.x,dy=aimCur.y-ball.y,pw=Math.min(1,Math.sqrt(dx*dx+dy*dy)/260);
+    var ang=Math.atan2(-dy,-dx);
+    ctx.strokeStyle='rgba(244,239,225,.85)';ctx.lineWidth=2;ctx.setLineDash([6,6]);
+    ctx.beginPath();ctx.moveTo(ball.x,ball.y);ctx.lineTo(ball.x+Math.cos(ang)*120,ball.y+Math.sin(ang)*120);ctx.stroke();ctx.setLineDash([]);
+    ctx.strokeStyle='#E4FF3A';ctx.lineWidth=4;ctx.beginPath();ctx.arc(ball.x,ball.y,20+pw*26,0,Math.PI*2);ctx.stroke();
+  }
+  if(charging){
+    ctx.strokeStyle='#E4FF3A';ctx.lineWidth=5;ctx.beginPath();ctx.arc(ball.x,ball.y,20+power*30,-Math.PI/2,-Math.PI/2+power*Math.PI*2);ctx.stroke();
+  }
+  /* tee marker + ball */
+  if(scale>0.6){ctx.fillStyle='rgba(244,239,225,.9)';ctx.font='500 11px "DM Mono", monospace';ctx.fillText('FIRST TEE',TEE.x-28,TEE.y+44);}
+  ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(ball.x+3,ball.y+5,9,4,0,0,Math.PI*2);ctx.fill();
+  var g=ctx.createRadialGradient(ball.x-3,ball.y-4,1,ball.x,ball.y,10);
+  g.addColorStop(0,'#fff');g.addColorStop(.7,'#FBFAF4');g.addColorStop(1,'#D6D2C2');
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(ball.x,ball.y,9,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='rgba(38,36,31,.5)';ctx.beginPath();ctx.arc(ball.x-3,ball.y-3,1.4,0,Math.PI*2);ctx.arc(ball.x+3,ball.y+2,1.4,0,Math.PI*2);ctx.fill();
+}
+var aiming=false,aimCur={x:0,y:0};
+function toCourse(e){var r=cv.getBoundingClientRect();var cx=(e.clientX-r.left)*(cv.width/r.width);var cy=(e.clientY-r.top)*(cv.height/r.height);return {x:(cx-offX)/scale,y:(cy-offY)/scale};}
+cv.addEventListener('pointerdown',function(e){
+  if(ball.moving)return;var p=toCourse(e);
+  if(Math.hypot(p.x-ball.x,p.y-ball.y)<70){aiming=true;aimCur=p;cv.setPointerCapture(e.pointerId);}
+});
+cv.addEventListener('pointermove',function(e){if(aiming)aimCur=toCourse(e);});
+cv.addEventListener('pointerup',function(e){
+  if(!aiming)return;aiming=false;var p=toCourse(e);
+  var dx=p.x-ball.x,dy=p.y-ball.y,d=Math.hypot(dx,dy);
+  if(d<12)return;var pow=Math.min(1,d/260);
+  shoot(Math.atan2(-dy,-dx),pow);
+});
+cv.addEventListener('keydown',function(e){
+  if(e.key==='ArrowLeft'){aimAng-=0.12;e.preventDefault();}
+  else if(e.key==='ArrowRight'){aimAng+=0.12;e.preventDefault();}
+  else if(e.key==='ArrowUp'){aimDist=Math.min(300,aimDist+10);e.preventDefault();}
+  else if(e.key==='ArrowDown'){aimDist=Math.max(20,aimDist-10);e.preventDefault();}
+  else if(e.key==='Enter'){shoot(aimAng,aimDist/300);e.preventDefault();}
+  else if(e.key===' '){charging=true;e.preventDefault();}
+});
+cv.addEventListener('keyup',function(e){if(e.key===' '&&charging){charging=false;shoot(aimAng,power);power=0;}});
+cv.setAttribute('tabindex','0');
+$('#againBtn').addEventListener('click',function(){
+  ball.x=TEE.x;ball.y=TEE.y;ball.vx=ball.vy=0;ball.moving=false;holed=false;taken=0;myTrail=[];lastSafe={x:TEE.x,y:TEE.y};
+  try{localStorage.removeItem('pf-ball');}catch(_){}updateHUD();toast('Back on the first tee. It\u2019s your shot.');
+});
+$('#stillChk').addEventListener('change',function(e){still=e.target.checked;});
+$('#soundChk').addEventListener('change',function(e){soundOn=e.target.checked;});
+function loop(t){
+  step();
+  if(charging){power=Math.min(1,power+0.012);}
+  draw(t||0);
+  if(!still||ball.moving||aiming||charging)requestAnimationFrame(loop);
+  else setTimeout(function(){requestAnimationFrame(loop);},120);
+}
+updateHUD();tip(0);requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
