@@ -173,7 +173,11 @@ section{position:relative}
 
 /* gallery strip */
 .strip{overflow:hidden;padding:0 0 clamp(72px,10vw,140px)}
-.strip__track{display:flex;gap:var(--gap);width:max-content;padding:0 var(--gutter)}
+.strip__track{display:flex;gap:var(--gap);width:max-content;padding:0 var(--gutter);animation:stripSway 16s ease-in-out infinite}
+/* rest sway: the strip is scrub-driven on scroll, so without this it is dead
+   still at rest. CSS `translate` composes with (never fights) the GSAP
+   scrub, which owns `transform` on this same element. */
+@keyframes stripSway{0%,100%{translate:0 0}50%{translate:-48px 0}}
 .strip figure{margin:0;width:min(420px,78vw);flex:none}
 .strip__ph{overflow:hidden;border-radius:var(--radius);height:min(300px,62vw);background:var(--ground-stripe)}
 .strip img{width:100%;height:112%;object-fit:cover;background:var(--ground-stripe)}
@@ -817,7 +821,7 @@ function seedRand(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=M
 var rnd=seedRand(20261130);
 var others=[];for(var i=0;i<12;i++){var pts=[],px=TEE.x+(rnd()*40-20),py=TEE.y+(rnd()*30-15);for(var k=0;k<4;k++){px+=(FLAG.x-TEE.x)/4+(rnd()*90-45);py+=(FLAG.y-TEE.y)/4+(rnd()*70-35);pts.push([px,py]);}others.push({pts:pts,wet:rnd()<0.25});}
 /* drifting leaves — the course is never still, even before you play */
-var LEAVES=[];for(var li=0;li<14;li++){LEAVES.push({x:rnd()*W,y:rnd()*H,s:4+rnd()*6,ph:rnd()*6.28,sp:5+rnd()*9,acid:rnd()<0.3});}
+var LEAVES=[];for(var li=0;li<22;li++){LEAVES.push({x:rnd()*W,y:rnd()*H,s:5+rnd()*8,ph:rnd()*6.28,sp:5+rnd()*9,acid:rnd()<0.3});}
 function resize(){
   var r=cv.parentElement.getBoundingClientRect();
   narrow=r.width<640;
