@@ -62,6 +62,8 @@ section{position:relative}
 .loader__grid li b{font-weight:500}
 .loader__grid li i{font-style:normal;color:var(--ink-quiet)}
 .loader__foot{display:flex;justify-content:space-between;gap:12px;margin-top:18px;font-family:var(--font-mono);font-size:var(--text-fine);color:var(--ink-quiet)}
+.loader__card{transition:transform var(--slow) var(--ease),opacity var(--slow) var(--ease)}
+#loader.done .loader__card{transform:translateY(-18px) scale(.985);opacity:0}
 .loader__bar{height:3px;background:rgba(38,36,31,.15);border-radius:2px;margin-top:10px;overflow:hidden}
 .loader__bar i{display:block;height:100%;width:0%;background:var(--ink);transition:width .2s linear}
 
@@ -85,7 +87,7 @@ section{position:relative}
 
 /* ---------- stage / playable hole ---------- */
 .stage{position:relative;min-height:100svh;background:var(--ground);overflow:hidden;display:flex;flex-direction:column}
-.stage__canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+.stage__canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:crosshair}
 .stage__shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 46%,transparent 52%,rgba(4,38,20,.34))}
 .stage__hud{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:calc(14px + 56px) var(--gutter) 0;pointer-events:none}
 .stage__hud>*{pointer-events:auto}
@@ -119,8 +121,9 @@ section{position:relative}
   .cell{min-width:76px;padding:8px 10px}
   .assistant{max-width:none}
   .stage__foot{flex-direction:column;align-items:stretch}
-  .stage__hint{display:none}
+  .stage__hint{display:block;top:min(47%,420px);bottom:auto;font-size:11px;padding:8px 14px}
 }
+@media(max-width:640px){.toast{top:76px;bottom:auto}}
 
 /* ---------- generic sections ---------- */
 .section{padding:clamp(72px,10vw,140px) 0}
@@ -150,7 +153,7 @@ section{position:relative}
 .section--card .holes{border-top-color:var(--card-line)}
 .hole{border-bottom:1px solid rgba(244,239,225,.28)}
 .section--card .hole{border-bottom-color:var(--card-line)}
-.hole>button,.hole>a{display:grid;grid-template-columns:64px 1.1fr .9fr auto auto 120px;gap:18px;align-items:center;width:100%;text-align:left;padding:20px 0;text-decoration:none}
+.hole>button,.hole>a{display:grid;grid-template-columns:64px 1.1fr .9fr auto auto 168px;gap:18px;align-items:center;width:100%;text-align:left;padding:20px 0;text-decoration:none}
 .hole__no{font-family:var(--font-mono);font-size:var(--text-label);color:var(--line-quiet)}
 .hole__name{font-family:var(--font-display);font-weight:700;text-transform:uppercase;font-size:clamp(28px,4.4vw,52px);line-height:.95}
 .hole__meta{font-family:var(--font-mono);font-size:var(--text-label);color:var(--line-quiet);letter-spacing:.04em}
@@ -158,7 +161,7 @@ section{position:relative}
 .hole__line{font-size:15px;color:var(--line-quiet);max-width:26em}
 .hole__par{font-family:var(--font-mono);font-size:var(--text-label);text-align:right}
 .hole__par b{display:block;font-size:22px;font-weight:500}
-.hole__thumb{width:120px;height:80px;object-fit:cover;border-radius:10px;background:var(--ground-stripe)}
+.hole__thumb{width:168px;height:104px;object-fit:cover;border-radius:10px;background:var(--ground-stripe)}
 .hole>button:hover .hole__name,.hole>a:hover .hole__name{color:var(--signal)}
 .hole>button:hover .hole__thumb{transform:scale(1.04) rotate(-1deg)}
 .hole__thumb{transition:transform var(--slow) var(--ease)}
@@ -179,6 +182,13 @@ section{position:relative}
 .marquee{overflow:hidden;border-top:1px solid rgba(244,239,225,.28);border-bottom:1px solid rgba(244,239,225,.28);padding:14px 0;white-space:nowrap}
 .marquee span{display:inline-block;font-family:var(--font-display);font-weight:700;text-transform:uppercase;font-size:clamp(28px,4vw,52px);line-height:1;padding-right:.6em}
 .marquee span i{font-style:normal;color:var(--signal)}
+
+/* film */
+.film__frame{margin:clamp(24px,4vw,44px) 0 0}
+.film__frame video{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius);background:var(--ground-stripe);display:block}
+.film__frame figcaption{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--font-mono);font-size:var(--text-fine);color:var(--line-quiet);letter-spacing:.08em;margin-top:10px;text-transform:uppercase}
+.film__frame figcaption b{color:var(--line);font-weight:500}
+.film__toggle{margin-top:16px}
 
 /* method */
 .habits{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
@@ -308,7 +318,7 @@ setTimeout(function(){var l=document.getElementById('loader');if(l)l.classList.a
 <main id="top">
 <!-- ============ 1 · THE FIRST FRAME (playable) ============ -->
 <section class="stage" id="stage" aria-label="Playable first frame">
-  <canvas id="course" class="stage__canvas" aria-label="A playable frame: drag back from the ball and let go to shoot it towards the flag."></canvas>
+  <canvas id="course" class="stage__canvas" data-lenis-prevent-touch aria-label="A playable frame: drag back from the ball and let go to shoot it towards the flag."></canvas>
   <div class="stage__shade"></div>
   <div class="stage__hud">
     <div>
@@ -322,7 +332,7 @@ setTimeout(function(){var l=document.getElementById('loader');if(l)l.classList.a
       <div class="cell"><span>Played here</span><b id="hudPlayed">612</b></div>
     </div>
   </div>
-  <p class="stage__hint" id="stageHint">Pull back. Let go. — or use the arrow keys</p>
+  <p class="stage__hint" id="stageHint">Pull the ball back. Let go.</p>
   <div class="stage__foot">
     <div>
       <div class="scalebar">
@@ -364,6 +374,23 @@ setTimeout(function(){var l=document.getElementById('loader');if(l)l.classList.a
         <div class="stat"><b id="statRound">–</b><span>Your round</span></div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ============ 2b · THE ROUND, ON FILM ============ -->
+<section class="section section--deep film" id="film" aria-label="The round, on film">
+  <div class="wrap">
+    <p class="kicker" data-reveal>The round, on film · <b>14 seconds</b></p>
+    <h2 class="headline" data-reveal>One round.<br>Nine frames.</h2>
+    <figure class="film__frame" data-reveal>
+      <video id="filmVideo" poster="assets/s3-deccan.jpg" autoplay muted loop playsinline preload="auto">
+        <source src="assets/film.webm" type="video/webm">
+        <source src="assets/film.mp4" type="video/mp4">
+      </video>
+      <figcaption><span>Monsoon Streets → Contact Sheets · the nine series, in order</span><span><b>Silent · loops</b></span></figcaption>
+    </figure>
+    <button class="btn film__toggle" id="filmToggle" type="button">Pause the film</button>
+    <p class="lead" data-reveal style="margin-top:22px">Fourteen seconds, nine series — the whole round before you scroll it. Every frame in the film is a series below; tap any frame in the front nine to open it.</p>
   </div>
 </section>
 
@@ -725,20 +752,51 @@ $$('a[href^="#"]').forEach(function(a){
   a.addEventListener('click',function(e){var id=a.getAttribute('href');if(id.length>1&&$(id)){e.preventDefault();scrollToEl(id);}});
 });
 try{
-  if(!reduced&&window.Lenis){lenis=new Lenis({duration:1.15,smoothWheel:true});}
+  /* NOTE: vendored Lenis 1.1.18 has NO `smoothTouch` option — touch scroll is
+     native unless `syncTouch` is on. syncTouch virtualises touch scrolling
+     through Lenis; the canvas opts out via data-lenis-prevent-touch so a
+     drag on the ball still plays the game, and touch-action:pan-y lets a
+     vertical swipe on the canvas scroll the page natively. */
+  if(!reduced&&window.Lenis){lenis=new Lenis({duration:1.15,smoothWheel:true,syncTouch:true,syncTouchLerp:0.09,touchMultiplier:1.2});window.__pfLenis=lenis;}
 }catch(_){lenis=null;}
 try{
   if(!reduced&&window.gsap&&window.ScrollTrigger){
     gsap.registerPlugin(ScrollTrigger);
     if(lenis){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(function(t){lenis.raf(t*1000);});gsap.ticker.lagSmoothing(0);}
-    $$('[data-reveal]').forEach(function(el){gsap.from(el,{y:44,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}});});
+    $$('[data-reveal]').forEach(function(el){gsap.from(el,{y:64,opacity:0,scale:.985,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'}});});
     $$('.strip img').forEach(function(img){gsap.fromTo(img,{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{trigger:img,start:'top bottom',end:'bottom top',scrub:true}});});
-    gsap.to('#stripTrack',{x:function(){return -(document.getElementById('stripTrack').scrollWidth-window.innerWidth);},ease:'none',scrollTrigger:{trigger:'.strip',start:'top bottom',end:'bottom top',scrub:1}});
-    gsap.to('.marquee span',{xPercent:-50,ease:'none',duration:22,repeat:-1});
+    gsap.to('#stripTrack',{x:function(){return -(document.getElementById('stripTrack').scrollWidth-window.innerWidth);},ease:'none',scrollTrigger:{trigger:'.strip',start:'top bottom',end:'bottom top',scrub:1,invalidateOnRefresh:true}});
+    gsap.to('.marquee span',{xPercent:-50,ease:'none',duration:16,repeat:-1});
+    /* hero parallax: the course drifts and the title lifts away on scroll */
+    gsap.to('.stage__canvas',{yPercent:10,scale:1.05,ease:'none',scrollTrigger:{trigger:'.stage',start:'top top',end:'bottom top',scrub:true}});
+    gsap.to('.hud__title',{yPercent:36,opacity:.2,ease:'none',scrollTrigger:{trigger:'.stage',start:'top top',end:'bottom top',scrub:true}});
+    gsap.to('.stage__hud .hud__cells,.stage__foot',{yPercent:-14,opacity:.35,ease:'none',scrollTrigger:{trigger:'.stage',start:'top top',end:'bottom top',scrub:true}});
+    /* film: grows into full size as it enters */
+    gsap.fromTo('#filmVideo',{scale:.94},{scale:1,ease:'none',scrollTrigger:{trigger:'.film__frame',start:'top bottom',end:'top 30%',scrub:true}});
   }else if(lenis){(function raf(t){lenis.raf(t);requestAnimationFrame(raf);})(0);}
 }catch(_){/* motion is enhancement only; page stays readable */}
 if(!lenis){/* native scroll: nothing to wire */}
-window.addEventListener('load',function(){setTimeout(hideLoader,300);});
+window.addEventListener('load',function(){setTimeout(hideLoader,300);if(window.ScrollTrigger)ScrollTrigger.refresh();});
+
+/* film play/pause — plays when it scrolls into view, pauses when it leaves */
+(function(){
+  var fv=$('#filmVideo'),ft=$('#filmToggle');
+  if(!fv||!ft)return;
+  function syncLabel(){ft.textContent=fv.paused?'Play the film':'Pause the film';}
+  ft.addEventListener('click',function(){if(fv.paused){fv.play();}else{fv.pause();}});
+  fv.addEventListener('pause',syncLabel);
+  fv.addEventListener('play',syncLabel);
+  syncLabel();
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){
+      en.forEach(function(e){
+        if(e.isIntersecting){fv.play().catch(function(){});}
+        else{fv.pause();}
+      });
+    },{threshold:0.25});
+    io.observe(fv);
+  }
+})();
 
 /* ---------- playable canvas: the first frame ---------- */
 var cv=$('#course'),ctx=cv.getContext('2d');
@@ -750,14 +808,19 @@ var ball={x:TEE.x,y:TEE.y,vx:0,vy:0,moving:false};
 var lastSafe={x:TEE.x,y:TEE.y};
 var taken=0,holed=false,power=0,aimAng=-0.6,aimDist=120,charging=false,chargeT=0;
 var still=false,soundOn=false;
+/* attract mode: the course plays itself until the visitor takes the ball */
+var userPlayed=false,demoActive=false,demoTimer=null,demoResetT=null,narrow=false;
 var myTrail=[],myStrokes=[];
 try{var saved=JSON.parse(localStorage.getItem('pf-ball')||'null');if(saved&&saved.x){ball.x=saved.x;ball.y=saved.y;lastSafe={x:saved.x,y:saved.y};taken=saved.taken||0;}}catch(_){}
 function saveBall(){try{localStorage.setItem('pf-ball',JSON.stringify({x:Math.round(ball.x),y:Math.round(ball.y),taken:taken}));}catch(_){}}
 function seedRand(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 var rnd=seedRand(20261130);
 var others=[];for(var i=0;i<12;i++){var pts=[],px=TEE.x+(rnd()*40-20),py=TEE.y+(rnd()*30-15);for(var k=0;k<4;k++){px+=(FLAG.x-TEE.x)/4+(rnd()*90-45);py+=(FLAG.y-TEE.y)/4+(rnd()*70-35);pts.push([px,py]);}others.push({pts:pts,wet:rnd()<0.25});}
+/* drifting leaves — the course is never still, even before you play */
+var LEAVES=[];for(var li=0;li<14;li++){LEAVES.push({x:rnd()*W,y:rnd()*H,s:4+rnd()*6,ph:rnd()*6.28,sp:5+rnd()*9,acid:rnd()<0.3});}
 function resize(){
   var r=cv.parentElement.getBoundingClientRect();
+  narrow=r.width<640;
   dpr=Math.min(window.devicePixelRatio||1,2);
   cv.width=Math.max(320,r.width)*dpr;cv.height=Math.max(420,r.height)*dpr;
   var portrait=r.width<r.height&&r.width<640;
@@ -788,15 +851,45 @@ function updateHUD(){
 }
 var TIPS=['The flag is the clever shot. The left edge of the fairway is the right one.','Water right. Favour the left — the pond eats brave frames.','On the green, putt. Soft hands, straight line.','Wind 9 from the south-west. Aim a touch right and let it carry.','Rough steals distance. Take one more club of power.'];
 function tip(i){$('#assistantTip').textContent=TIPS[i%TIPS.length];}
-function shoot(angle,pow){
+function shoot(angle,pow,demo){
   if(ball.moving||holed)return;
-  taken++;
+  demoActive=!!demo;
+  if(!demoActive)taken++;
   lastSafe={x:ball.x,y:ball.y};
   var sp=pow*16;ball.vx=Math.cos(angle)*sp;ball.vy=Math.sin(angle)*sp;ball.moving=true;
   myTrail=[{x:ball.x,y:ball.y}];myStrokes.push({x0:lastSafe.x,y0:lastSafe.y});
-  if(soundOn){try{var a=new (window.AudioContext||window.webkitAudioContext)();var o=a.createOscillator(),g=a.createGain();o.frequency.value=520;g.gain.setValueAtTime(.06,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.12);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.13);}catch(_){}}
-  $('#stageHint').classList.add('gone');
+  if(soundOn&&!demoActive){try{var a=new (window.AudioContext||window.webkitAudioContext)();var o=a.createOscillator(),g=a.createGain();o.frequency.value=520;g.gain.setValueAtTime(.06,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.12);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.13);}catch(_){}}
+  if(!demo)$('#stageHint').classList.add('gone');
+  updateHUD();
 }
+/* grabbing the ball mid-demo hands it straight to the visitor */
+function cancelDemo(){
+  if(demoActive&&ball.moving){
+    ball.moving=false;ball.vx=ball.vy=0;
+    ball.x=lastSafe.x;ball.y=lastSafe.y;myTrail=[];
+    demoActive=false;clearTimeout(demoResetT);updateHUD();
+  }
+}
+/* attract mode: one gentle shot at the flag, then back to the tee — until the visitor plays */
+function armDemo(){
+  clearTimeout(demoTimer);
+  if(userPlayed||reduced)return;
+  demoTimer=setTimeout(function(){
+    if(userPlayed||reduced||ball.moving||holed||taken>0){armDemo();return;}
+    var r=cv.getBoundingClientRect();
+    if(r.bottom<0||r.top>window.innerHeight){armDemo();return;}
+    shoot(Math.atan2(-(FLAG.y-ball.y),FLAG.x-ball.x),0.55,true);
+  },5000);
+}
+function scheduleDemoReset(){
+  demoActive=false;
+  clearTimeout(demoResetT);
+  demoResetT=setTimeout(function(){
+    ball.x=TEE.x;ball.y=TEE.y;ball.vx=ball.vy=0;ball.moving=false;myTrail=[];
+    lastSafe={x:TEE.x,y:TEE.y};updateHUD();armDemo();
+  },2200);
+}
+window.__pfState=function(){return {taken:taken,holed:holed,userPlayed:userPlayed,demoActive:demoActive};};
 function step(){
   if(ball.moving){
     ball.x+=ball.vx;ball.y+=ball.vy;
@@ -806,24 +899,33 @@ function step(){
     ball.vx+=0.012; /* wind 9 SW: gentle push */
     myTrail.push({x:ball.x,y:ball.y});if(myTrail.length>90)myTrail.shift();
     var sp=Math.sqrt(ball.vx*ball.vx+ball.vy*ball.vy);
-    if(lie==='Water'){ball.moving=false;taken++;ball.x=lastSafe.x;ball.y=lastSafe.y;toast('Wet. Plus one — back where you shot it from.');tip(1);updateHUD();saveBall();return;}
-    if(ball.x<0||ball.x>W||ball.y<0||ball.y>H){ball.moving=false;taken++;ball.x=lastSafe.x;ball.y=lastSafe.y;toast('Out of bounds. Plus one — back where you shot it from.');updateHUD();saveBall();return;}
+    if(lie==='Water'){
+      ball.moving=false;ball.x=lastSafe.x;ball.y=lastSafe.y;
+      if(demoActive){scheduleDemoReset();return;}
+      taken++;toast('Wet. Plus one — back where you shot it from.');tip(1);updateHUD();saveBall();return;
+    }
+    if(ball.x<0||ball.x>W||ball.y<0||ball.y>H){
+      ball.moving=false;ball.x=lastSafe.x;ball.y=lastSafe.y;
+      if(demoActive){scheduleDemoReset();return;}
+      taken++;toast('Out of bounds. Plus one — back where you shot it from.');updateHUD();saveBall();return;
+    }
     if(sp<0.25){
       ball.moving=false;ball.vx=ball.vy=0;
       var d=Math.sqrt((ball.x-FLAG.x)*(ball.x-FLAG.x)+(ball.y-FLAG.y)*(ball.y-FLAG.y));
       if(d<16){
+        if(demoActive){scheduleDemoReset();return;}
         holed=true;
         var low=null;try{low=JSON.parse(localStorage.getItem('pf-low')||'null')}catch(_){}
         if(low===null||taken<low){try{localStorage.setItem('pf-low',JSON.stringify(taken))}catch(_){}}
         toast('In the frame — '+taken+' shots. That is the round. Play it again?');
         tip(0);
       }else{
+        if(demoActive){scheduleDemoReset();return;}
         var l=lieAt(ball.x,ball.y);tip(l==='Sand'?4:l==='Rough'?4:l==='Green'?2:0);
       }
       updateHUD();saveBall();
     }
   }
-  updateHUD();
 }
 function draw(t){
   ctx.setTransform(scale,0,0,scale,offX,offY);
@@ -831,6 +933,13 @@ function draw(t){
   /* turf stripes */
   for(var i=0;i<10;i++){ctx.fillStyle=i%2?'#0F7B3F':'#0C6B37';ctx.fillRect(i*100,0,100,H);}
   ctx.fillStyle='rgba(6,56,31,.25)';ctx.fillRect(0,0,W,H);
+  /* slow cloud shadow drifting across the turf */
+  if(!still){
+    var shx=(((t/60000)%1.6)-0.3)*W;
+    var grd=ctx.createRadialGradient(shx,H*0.32,40,shx,H*0.32,430);
+    grd.addColorStop(0,'rgba(6,56,31,0.20)');grd.addColorStop(1,'rgba(6,56,31,0)');
+    ctx.fillStyle=grd;ctx.fillRect(0,0,W,H);
+  }
   /* fairway band */
   ctx.strokeStyle='#149A4E';ctx.lineCap='round';ctx.lineWidth=170;
   ctx.beginPath();ctx.moveTo(TEE.x,TEE.y);ctx.quadraticCurveTo(430,430,FLAG.x,FLAG.y);ctx.stroke();
@@ -845,18 +954,29 @@ function draw(t){
   ctx.strokeStyle='rgba(244,239,225,.35)';ctx.lineWidth=2;
   ctx.beginPath();ctx.ellipse(POND.x,POND.y+wob,POND.rx*0.7,POND.ry*0.6,0,0.4,2.2);ctx.stroke();
   ctx.beginPath();ctx.ellipse(POND.x,POND.y+wob,POND.rx*0.45,POND.ry*0.4,0,2.6,4.4);ctx.stroke();
+  /* expanding ripples on the pond */
+  if(!still){for(var ri=0;ri<3;ri++){var rp=((t/1600+ri/3)%1);ctx.strokeStyle='rgba(244,239,225,'+(0.32*(1-rp)).toFixed(3)+')';ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(POND.x,POND.y+wob,Math.max(4,POND.rx*rp),Math.max(2,POND.ry*rp),0,0,Math.PI*2);ctx.stroke();}}
   /* trees */
-  TREES.forEach(function(tr,i){var sw=still?0:Math.sin(t/1400+i)*2;
+  TREES.forEach(function(tr,i){var sw=still?0:Math.sin(t/1400+i)*4;
     ctx.fillStyle='#06381F';ctx.beginPath();ctx.arc(tr.x+sw,tr.y,26,0,Math.PI*2);ctx.fill();
     ctx.fillStyle='#0F7B3F';ctx.beginPath();ctx.arc(tr.x+sw-6,tr.y-8,16,0,Math.PI*2);ctx.fill();});
   /* green + hole + flag */
   ctx.fillStyle='#17A854';ctx.beginPath();ctx.arc(FLAG.x,FLAG.y,58,0,Math.PI*2);ctx.fill();
   ctx.fillStyle='#010A05';ctx.beginPath();ctx.arc(FLAG.x,FLAG.y,13,0,Math.PI*2);ctx.fill();
-  var wave=still?0:Math.sin(t/300)*4;
+  var wave=still?0:Math.sin(t/300)*8;
   ctx.strokeStyle='#F4EFE1';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(FLAG.x,FLAG.y);ctx.lineTo(FLAG.x,FLAG.y-86);ctx.stroke();
   ctx.fillStyle='#E4FF3A';ctx.beginPath();ctx.moveTo(FLAG.x,FLAG.y-86);ctx.lineTo(FLAG.x+34+wave,FLAG.y-74);ctx.lineTo(FLAG.x,FLAG.y-62);ctx.closePath();ctx.fill();
+  /* drifting leaves */
+  if(!still){LEAVES.forEach(function(L){
+    var ly=(L.y+t/1000*L.sp)%(H+20)-10;
+    var lx=(((L.x-t/90)%(W+60))+(W+60))%(W+60)-30+Math.sin(t/900+L.ph)*22;
+    ctx.save();ctx.translate(lx,ly);ctx.rotate(L.ph+Math.sin(t/700+L.ph)*0.6);
+    ctx.fillStyle=L.acid?'rgba(228,255,58,0.55)':'rgba(244,239,225,0.5)';
+    ctx.beginPath();ctx.ellipse(0,0,L.s,L.s*0.45,0,0,Math.PI*2);ctx.fill();ctx.restore();
+  });}
   /* other visitors: chalk strokes */
   ctx.strokeStyle='rgba(244,239,225,.5)';ctx.lineWidth=1.6;ctx.setLineDash([2,5]);
+  if(!still)ctx.lineDashOffset=-(t/80)%7;
   others.forEach(function(o){ctx.beginPath();ctx.moveTo(TEE.x,TEE.y);o.pts.forEach(function(p){ctx.lineTo(p[0],p[1]);});ctx.stroke();
     if(o.wet){ctx.beginPath();ctx.arc(POND.x+(o.pts.length*7%40)-20,POND.y,9,0,Math.PI*2);ctx.stroke();}});
   ctx.setLineDash([]);
@@ -876,7 +996,7 @@ function draw(t){
     ctx.strokeStyle='#E4FF3A';ctx.lineWidth=5;ctx.beginPath();ctx.arc(ball.x,ball.y,20+power*30,-Math.PI/2,-Math.PI/2+power*Math.PI*2);ctx.stroke();
   }
   /* tee marker + ball */
-  if(scale>0.6){ctx.fillStyle='rgba(244,239,225,.9)';ctx.font='500 11px "DM Mono", monospace';ctx.fillText('FIRST TEE',TEE.x-28,TEE.y+44);}
+  if(scale>0.6&&!narrow){ctx.fillStyle='rgba(244,239,225,.9)';ctx.font='500 11px "DM Mono", monospace';ctx.fillText('FIRST TEE',TEE.x-28,TEE.y-34);}
   ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(ball.x+3,ball.y+5,9,4,0,0,Math.PI*2);ctx.fill();
   var g=ctx.createRadialGradient(ball.x-3,ball.y-4,1,ball.x,ball.y,10);
   g.addColorStop(0,'#fff');g.addColorStop(.7,'#FBFAF4');g.addColorStop(1,'#D6D2C2');
@@ -885,10 +1005,21 @@ function draw(t){
 }
 var aiming=false,aimCur={x:0,y:0};
 function toCourse(e){var r=cv.getBoundingClientRect();var cx=(e.clientX-r.left)*(cv.width/r.width);var cy=(e.clientY-r.top)*(cv.height/r.height);return {x:(cx-offX)/scale,y:(cy-offY)/scale};}
+/* A touch that starts ON the ball belongs to the game, not to scrolling:
+   claim it here (touch-action:pan-y lets every other touch on the canvas
+   scroll the page). Lenis already ignores canvas touches entirely via
+   data-lenis-prevent-touch, so nothing else can cancel the drag. */
+cv.addEventListener('touchstart',function(e){
+  if(!e.touches||!e.touches.length)return;
+  var t=e.touches[0],p=toCourse({clientX:t.clientX,clientY:t.clientY});
+  if(Math.hypot(p.x-ball.x,p.y-ball.y)<70)e.preventDefault();
+},{passive:false});
 cv.addEventListener('pointerdown',function(e){
+  userPlayed=true;clearTimeout(demoTimer);cancelDemo();
   if(ball.moving)return;var p=toCourse(e);
-  if(Math.hypot(p.x-ball.x,p.y-ball.y)<70){aiming=true;aimCur=p;cv.setPointerCapture(e.pointerId);}
+  if(Math.hypot(p.x-ball.x,p.y-ball.y)<70){aiming=true;aimCur=p;if(e.pointerId!==undefined){try{cv.setPointerCapture(e.pointerId);}catch(_){}}}
 });
+cv.addEventListener('pointercancel',function(){aiming=false;charging=false;});
 cv.addEventListener('pointermove',function(e){if(aiming)aimCur=toCourse(e);});
 cv.addEventListener('pointerup',function(e){
   if(!aiming)return;aiming=false;var p=toCourse(e);
@@ -897,6 +1028,7 @@ cv.addEventListener('pointerup',function(e){
   shoot(Math.atan2(-dy,-dx),pow);
 });
 cv.addEventListener('keydown',function(e){
+  userPlayed=true;clearTimeout(demoTimer);cancelDemo();
   if(e.key==='ArrowLeft'){aimAng-=0.12;e.preventDefault();}
   else if(e.key==='ArrowRight'){aimAng+=0.12;e.preventDefault();}
   else if(e.key==='ArrowUp'){aimDist=Math.min(300,aimDist+10);e.preventDefault();}
@@ -907,19 +1039,31 @@ cv.addEventListener('keydown',function(e){
 cv.addEventListener('keyup',function(e){if(e.key===' '&&charging){charging=false;shoot(aimAng,power);power=0;}});
 cv.setAttribute('tabindex','0');
 $('#againBtn').addEventListener('click',function(){
+  userPlayed=true;clearTimeout(demoTimer);demoActive=false;
   ball.x=TEE.x;ball.y=TEE.y;ball.vx=ball.vy=0;ball.moving=false;holed=false;taken=0;myTrail=[];lastSafe={x:TEE.x,y:TEE.y};
   try{localStorage.removeItem('pf-ball');}catch(_){}updateHUD();toast('Back on the first tee. It\u2019s your shot.');
 });
 $('#stillChk').addEventListener('change',function(e){still=e.target.checked;});
 $('#soundChk').addEventListener('change',function(e){soundOn=e.target.checked;});
+/* don't burn CPU/GPU drawing the course while it is off-screen */
+var stageVisible=true;
+if('IntersectionObserver' in window){
+  new IntersectionObserver(function(en){stageVisible=en[0].isIntersecting;},{threshold:0}).observe(cv);
+}
 function loop(t){
+  if(!stageVisible&&!ball.moving&&!aiming&&!charging){setTimeout(function(){requestAnimationFrame(loop);},400);return;}
   step();
+  /* HUD distance only needs live updates while the ball flies — the old code
+     rewrote the HUD and re-read localStorage on every frame, 60×/s. */
+  if(ball.moving)updateHUD();
   if(charging){power=Math.min(1,power+0.012);}
   draw(t||0);
   if(!still||ball.moving||aiming||charging)requestAnimationFrame(loop);
   else setTimeout(function(){requestAnimationFrame(loop);},120);
 }
+if(window.matchMedia&&matchMedia('(pointer: coarse)').matches){var sh=$('#stageHint');if(sh)sh.textContent='Drag the ball back. Let go.';}
 updateHUD();tip(0);requestAnimationFrame(loop);
+setTimeout(armDemo,1000);
 })();
 </script>
 </body>
